@@ -1611,17 +1611,21 @@ const buddy = (() => {
     card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   }
 
-  // arrastar o mascote: se debate com os bracinhos pra cima e balança; solto, cai com gravidade.
-  // clique sem arrastar abre o menuzinho dele
+  // arrastar o mascote: se debate com os bracinhos pra cima e balança; solto, sai voando com a velocidade do arremesso,
+  // cai com gravidade, quica nas bordas e no chão e escorrega até parar. Clique sem arrastar abre o menuzinho dele
   const floorY = () => desk.clientHeight - root.offsetHeight - 12;
-  let flail = 0, falling = 0;
+  let flail = 0, falling = 0, airborne = false;
   body.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
     e.stopPropagation();
-    cancelAnimationFrame(falling);
+    const wasAir = airborne;
+    if (airborne) { cancelAnimationFrame(falling); airborne = false; busy--; } // pegou no ar
     const ox = root.offsetLeft, oy = root.offsetTop;
     let moved = false, lastX = e.clientX, tilt = 0;
+    const trail = [{ x: e.clientX, y: e.clientY, t: e.timeStamp }]; // últimas posições, pra medir a velocidade da soltura
     drag(body, e, (dx, dy, ev) => {
+      trail.push({ x: ev.clientX, y: ev.clientY, t: ev.timeStamp });
+      while (trail.length > 2 && ev.timeStamp - trail[0].t > 100) trail.shift();
       if (!moved && Math.hypot(dx, dy) < 5) return;
       if (!moved) {
         moved = true; busy++; sayId++; bubble.hidden = true; root.classList.add('held');
@@ -1633,38 +1637,64 @@ const buddy = (() => {
       root.style.right = root.style.bottom = 'auto';
       root.style.left = clamp(ox + dx, 0, desk.clientWidth - root.offsetWidth) + 'px';
       root.style.top = clamp(oy + dy, 0, floorY()) + 'px';
-    }, () => {
-      if (!moved) return menu();
+    }, ev => {
+      if (!moved) { if (wasAir) { busy++; fall(); } else menu(); return; }
       clearInterval(flail); root.classList.remove('held');
       img.style.transform = '';
-      fall();
+      // velocidade = deslocamento nos últimos ~100 ms; parou antes de soltar = cai reto
+      const p0 = trail[0], dt = (ev.timeStamp - p0.t) / 1000;
+      const still = ev.timeStamp - trail[trail.length - 1].t > 80 || dt < .012;
+      const V = 3200;
+      fall(still ? 0 : clamp((ev.clientX - p0.x) / dt, -V, V), still ? 0 : clamp((ev.clientY - p0.y) / dt, -V, V));
     });
   });
-  // queda livre até o "chão" (em cima da barra de tarefas), com amassada e quique no impacto
-  function fall() {
-    const floor = floorY();
-    let y = root.offsetTop, v = 0, last = performance.now();
-    const land = () => {
-      root.style.top = floor + 'px';
-      set('idle'); busy--;
-      root.classList.toggle('below', floor < 170);
-      if (reduceMotion() || v < 250) return;
-      const k = Math.min(1, v / 1800);
-      img.animate([
-        { transform: `scale(${1 + .25 * k}, ${1 - .3 * k})` },
-        { transform: `translateY(${-30 * k}px) scale(.94, 1.08)`, offset: .45 },
-        { transform: 'scale(1.06, .94)', offset: .8 },
-        { transform: 'none' }
-      ], { duration: 420, easing: 'ease-out' });
+  // voo: gravidade + resistência do ar, quica nas paredes, no teto e no chão (em cima da barra de tarefas),
+  // amassa a cada impacto e escorrega no chão com atrito até parar
+  const squash = k => reduceMotion() || img.animate([
+    { transform: `scale(${1 + .25 * k}, ${1 - .3 * k})` },
+    { transform: `translateY(${-30 * k}px) scale(.94, 1.08)`, offset: .45 },
+    { transform: 'scale(1.06, .94)', offset: .8 },
+    { transform: 'none' }
+  ], { duration: 420, easing: 'ease-out' });
+  function fall(vx = 0, vy = 0) {
+    const G = 2800, maxX = () => desk.clientWidth - root.offsetWidth;
+    let x = root.offsetLeft, y = root.offsetTop, rot = 0, last = performance.now(), bounces = 0;
+    const put = () => { root.style.left = x + 'px'; root.style.top = y + 'px'; };
+    const land = impact => {
+      airborne = false; y = floorY(); put();
+      img.style.transform = ''; set('idle'); busy--;
+      root.classList.toggle('below', y < 170);
+      if (impact > 250) squash(Math.min(1, impact / 1800));
     };
-    if (reduceMotion() || y >= floor - 1) return land();
+    airborne = true;
+    if (reduceMotion()) return land(0);
     set('jump');
     (function step(now) {
-      const dt = Math.min(.033, (now - last) / 1000); last = now;
-      v += 2800 * dt; y += v * dt;
-      if (y >= floor) return land();
-      root.style.top = y + 'px';
-      if (v > 300) set('dangle');
+      const dt = clamp((now - last) / 1000, 0, .033); last = now;
+      const floor = floorY(), mx = maxX();
+      vy += G * dt;
+      vx *= 1 - .35 * dt; // ar
+      x += vx * dt; y += vy * dt;
+      if (x < 0) { x = 0; vx = -vx * .6; } else if (x > mx) { x = mx; vx = -vx * .6; }
+      if (y < 0) { y = 0; vy = -vy * .5; }
+      let onFloor = false;
+      if (y >= floor) {
+        y = floor;
+        if (vy > 450 && bounces < 5) { // quica
+          squash(Math.min(1, vy / 1800) * .7);
+          vy = -vy * .42; vx *= .8; bounces++;
+        } else { // escorrega
+          const hit = vy;
+          onFloor = true; vy = 0;
+          vx *= Math.max(0, 1 - 7 * dt);
+          if (Math.abs(vx) < 25) return land(hit);
+        }
+      }
+      // gira no ar conforme a velocidade de lado; no chão endireita
+      rot = onFloor ? (((rot + 180) % 360 + 360) % 360 - 180) * .8 : rot + vx * dt * .25; // no chão, desvira pelo lado mais curto
+      img.style.transform = Math.abs(rot) > .5 ? `rotate(${rot}deg)` : '';
+      set(onFloor ? 'idle' : vy < 0 ? 'jump' : 'dangle');
+      put();
       falling = requestAnimationFrame(step);
     })(last);
   }
@@ -1675,23 +1705,28 @@ const buddy = (() => {
 
   function schedule() {
     clearTimeout(tickT);
-    if (on) tickT = setTimeout(() => {
+    if (on && !quiet) tickT = setTimeout(() => {
       const free = !document.hidden && $('#shutdown').hidden && $('#boot').hidden && bubble.hidden;
       if (free) Math.random() < .7 ? toss() : say(pick(BUDDY_TIPS));
       schedule();
     }, 28000 + Math.random() * 22000);
   }
 
-  async function show(greet) {
+  // "Some daqui": some e volta sozinho em 30 s pro canto, quieto (só fala ou joga card se pedirem no menu dele).
+  // Chamado pelo botão da barra de tarefas, volta ao normal
+  let quiet = false, backT = 0;
+  async function show(greet, calm = false) {
     if (on) return;
+    clearTimeout(backT); quiet = calm;
     on = true; root.hidden = false; btn.hidden = true;
     root.style.cssText = '';
     if (!reduceMotion()) root.animate([{ transform: 'translateY(160px)' }, { transform: 'translateY(-14px)', offset: .7 }, { transform: 'none' }], { duration: 600, easing: 'ease-out' });
     busy++; set('jump'); await sleep(450);
     for (let i = 0; i < 4; i++) { set(i % 2 ? 'wave2' : 'wave1'); await sleep(200); }
     busy--; set('idle');
+    if (quiet) return;
     say(greet || 'Voltei! Pode contar comigo.');
-    setTimeout(toss, 9000);
+    setTimeout(() => { if (!quiet) toss(); }, 9000);
     schedule();
   }
   async function hide() {
@@ -1700,6 +1735,7 @@ const buddy = (() => {
     set('wave1');
     if (!reduceMotion()) await root.animate([{ transform: 'none' }, { transform: 'translateY(-20px)', offset: .3 }, { transform: 'translateY(200px)' }], { duration: 500, easing: 'ease-in' }).finished;
     root.hidden = true; btn.hidden = false;
+    backT = setTimeout(() => show(null, true), 30000);
   }
   btn.addEventListener('click', () => show());
   return { show, hide, say, toss };
