@@ -1,4 +1,4 @@
-/* VictorOS — portfólio de Victor Nascimento Barbosa em forma de sistema operacional retrô.
+/* Portfólio Online — portfólio de Victor Nascimento Barbosa em forma de sistema operacional retrô.
    Sem framework: um gerenciador de janelas pequeno + os "apps" (Projetos, Paint, etc). */
 (async () => {
 'use strict';
@@ -1465,11 +1465,11 @@ async function runBoot() {
   addEventListener('keydown', onSkip);
   const wait = ms => new Promise(r => { const t0 = performance.now(); (function f() { skip || reduceMotion() || performance.now() - t0 >= ms ? r() : setTimeout(f, 30); })(); });
   const BIOS = [
-    'VictorOS BIOS v1.0  (C) 2026 Victor Nascimento Barbosa',
+    'Portfólio Online BIOS v1.0  (C) 2026 Victor Nascimento Barbosa',
     'Teste de memória ............ 640K OK',
     'Detectando criatividade ..... OK',
     `Carregando portfólio ........ ${PROJECTS.reduce((n, p) => n + p.n, 0)} peças, ${LOGOS.length} marcas OK`,
-    'Iniciando VictorOS...'
+    'Iniciando Portfólio Online...'
   ];
   asciiPortrait(FACE_COLS()); // já deixa o retrato pronto pra janela de boas-vindas
   for (const t of BIOS) { const div = document.createElement('div'); $('#boot-log', box).append(div); await decode(div, t, 260, () => skip); await wait(90); }
@@ -1484,7 +1484,7 @@ async function runBoot() {
 function openWelcome() {
   const touch = matchMedia('(pointer: coarse)').matches, mobile = isMobile();
   openWin('welcome', {
-    title: 'Bem-vindo ao VictorOS', icon: 'computer', w: 820, h: Math.min(620, desk.clientHeight - 24), dialog: !mobile,
+    title: 'Bem-vindo ao Portfólio Online', icon: 'computer', w: 820, h: Math.min(620, desk.clientHeight - 24), dialog: !mobile,
     build(body, w) {
       body.innerHTML = `<div class="welcome">
         <div class="w-screen">
@@ -1558,7 +1558,7 @@ function openWelcome() {
       const [p1, p2] = $$('.w-p', body), help = $('.w-help', body), role = $('.w-role span', body);
       (async () => {
         await decode(role, 'Diretor de Arte', 600);
-        await decode(p1, 'Bem-vindo(a) ao VictorOS — o portfólio de Victor Nascimento Barbosa, Diretor de Arte e Designer Gráfico em Salvador, BA.', 900);
+        await decode(p1, 'Bem-vindo(a) ao Portfólio Online de Victor Nascimento Barbosa, Diretor de Arte e Designer Gráfico em Salvador, BA.', 900);
         await decode(p2, 'Mais de 5 anos em identidade visual, social media e campanhas para agências, prefeituras e marcas. Em 2026: 286 peças em 4 meses para gestão pública, sites otimizados e um jogo 3D feito com IA. Aberto a vagas e freelas — híbrido ou remoto.', 900);
         await decode(help, `${touch ? 'Toque nos ícones pra abrir.' : 'Clique duas vezes nos ícones pra abrir e arraste as janelas pela barra de título.'} O menu Iniciar fica no canto de baixo.`, 700);
         const ROLES = ['Diretor de Arte', 'Designer Gráfico', 'Social Media', 'Branding & Identidade Visual', 'Design com IA', 'Sites & Campanhas Digitais'];
@@ -1984,5 +1984,5 @@ if (rw && !isMobile()) {
   rw.node.style.top = Math.max(8, desk.clientHeight - rw.node.offsetHeight - 24) + 'px';
 }
 openWelcome();
-setTimeout(() => buddy.show('Oi! Eu sou o Pastinha, o assistente do VictorOS. De vez em quando eu jogo umas coisas na tela, é só clicar nelas!'), 2500);
+setTimeout(() => buddy.show('Oi! Eu sou o Pastinha, o assistente do Portfólio Online. De vez em quando eu jogo umas coisas na tela, é só clicar nelas!'), 2500);
 })();
