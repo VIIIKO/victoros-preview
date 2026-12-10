@@ -1163,6 +1163,8 @@ function openPaciencia() {
 /* Atlas de Estilos Visuais: 751 estilos com exemplo e prompt pronto (dados em assets/atlas, gerados por
    site-os-fonte/atlas_export.py). O JSON (~300 KB comprimido) só baixa quando a janela abre. */
 let atlasData = null;
+// escolhas do prompt valem pra todos os estilos (igual ao atlas original); os traços ficam salvos no aparelho
+const atlasPick = { ratio: 5, res: 1, notext: false, texto: '', extra: '', dir: {}, traits: (() => { try { return localStorage.getItem('atlasTraits') || ''; } catch (e) { return ''; } })() };
 const ATLAS_ST = { 'Em alta': 'hot', Consolidado: 'ok', Nicho: 'niche', Saturado: 'sat' };
 function openAtlas() {
   openWin('atlas', {
@@ -1222,14 +1224,29 @@ function openAtlas() {
         showGrid();
       }
       const showGrid = () => { det.hidden = true; grid.hidden = false; info.hidden = false; };
-      const fmtText = (ratio, res) => `FINAL CANVAS (overrides any other aspect ratio, orientation or widescreen wording above): ${ratio}; recompose the whole scene natively for this frame and fill the entire canvas edge to edge — no letterbox bars, no blurred or stretched side extensions, no picture-inside-a-picture, ${res}, no watermark`;
-      // mesma montagem do atlas original: {formato} vira o enquadramento escolhido e {texto} vai pro fim do prompt
-      const prompt = (st, ratio, res, noText, texto) => {
-        const slot = /\{texto\}/.test(st.base);
-        const out = st.base.replace(/\{formato\}/g, fmtText(ratio, res)).replace(/["“]?\{texto\}["”]?/g, 'the TEXT given at the very end of this prompt');
-        return out + (noText ? ' NO TEXT VERSION: ignore every mention of headline, title, lettering, caption, logo, label, price or website above; the image must contain no letters, numbers or logos at all, and those areas are filled with the artwork and background.'
-          : slot ? ` TEXT TO WRITE ON THE IMAGE (replace with your own): "${texto.trim() || 'SEU TEXTO AQUI'}"` : '');
+      const fmtText = () => `FINAL CANVAS (overrides any other aspect ratio, orientation or widescreen wording above): ${D.ratio[P.ratio][1]}; recompose the whole scene natively for this frame and fill the entire canvas edge to edge — no letterbox bars, no blurred or stretched side extensions, no picture-inside-a-picture, ${D.res[P.res][1]}, no watermark`;
+      const P = atlasPick;
+      const dirText = () => {
+        const parts = D.dir.map(g => P.dir[g.key] != null ? g.opts[P.dir[g.key]][1] : null).filter(Boolean);
+        return parts.length ? `SCENE DIRECTION (overrides any pose, expression, gaze, framing, location, lighting or outfit described above — the person's face, identity and hair stay exactly locked to the reference): ${parts.join('; ')}` : '';
       };
+      // mesma montagem do atlas original: {formato} vira o enquadramento, a direção de cena entra antes da regra crítica,
+      // os traços vão no começo e o {texto} no fim
+      const prompt = st => {
+        const slot = /\{texto\}/.test(st.base), fmt = fmtText();
+        let out = st.base.replace(/\{formato\}/g, fmt).replace(/["“]?\{texto\}["”]?/g, 'the TEXT given at the very end of this prompt');
+        const ins = [];
+        if (P.extra.trim()) ins.push(`additional scene/wardrobe note (without altering face or hair): ${P.extra.trim()}`);
+        if (dirText()) ins.push(dirText());
+        if (P.traits.trim()) out = `IDENTITY NOTES written from the reference photo (every item must be visible in the result): ${P.traits.trim()}. ` + out;
+        if (ins.length) {
+          const add = ins.join(', '), m = out.match(/, CRITICAL (RULE|BALANCE):/), at = out.lastIndexOf(`, ${fmt}`);
+          out = m ? out.slice(0, m.index) + `, ${add}` + out.slice(m.index) : at > 0 ? out.slice(0, at) + `, ${add}` + out.slice(at) : `${out}, ${add}`;
+        }
+        return out + (P.notext ? ' NO TEXT VERSION: ignore every mention of headline, title, lettering, caption, logo, label, price or website above; the image must contain no letters, numbers or logos at all, and those areas are filled with the artwork and background.'
+          : slot ? ` TEXT TO WRITE ON THE IMAGE (replace with your own): "${P.texto.trim() || 'SEU TEXTO AQUI'}"` : '');
+      };
+      const sel = (key, items, val, none) => `<select data-o="${key}">${none ? `<option value="">${none}</option>` : ''}${items.map((r, k) => `<option value="${k}"${val === k ? ' selected' : ''}>${esc(r[0])}</option>`).join('')}</select>`;
       function show(i) {
         cur = (i + list.length) % list.length;
         const st = list[cur], slot = /\{texto\}/.test(st.base);
@@ -1247,19 +1264,36 @@ function openAtlas() {
           ${st.ref ? `<p><a href="${esc(st.ref)}" target="_blank" rel="noopener">Referência da tendência ↗</a></p>` : ''}
           <fieldset class="at-prompt"><legend>Prompt pronto</legend>
             <div class="at-opts">
-              <label>Proporção <select data-o="ratio">${D.ratio.map((r, k) => `<option value="${k}"${k === 5 ? ' selected' : ''}>${esc(r[0])}</option>`).join('')}</select></label>
-              <label>Qualidade <select data-o="res">${D.res.map((r, k) => `<option value="${k}"${k === 1 ? ' selected' : ''}>${esc(r[0])}</option>`).join('')}</select></label>
-              <label class="chk"><input type="checkbox" data-o="notext"> Sem texto na imagem</label>
-              ${slot ? '<label class="txt">Texto <input type="text" data-o="texto" placeholder="SEU TEXTO AQUI"></label>' : ''}
+              <label>Proporção ${sel('ratio', D.ratio, P.ratio)}</label>
+              <label>Qualidade ${sel('res', D.res, P.res)}</label>
+              <label class="chk"><input type="checkbox" data-o="notext"${P.notext ? ' checked' : ''}> Sem texto na imagem</label>
+              ${slot ? `<label class="txt">Texto <input type="text" data-o="texto" placeholder="SEU TEXTO AQUI" value="${esc(P.texto)}"></label>` : ''}
             </div>
+            <details class="at-dir"${D.dir.some(g => P.dir[g.key] != null) || P.extra || P.traits ? ' open' : ''}><summary>Personalizar: pose, fundo, cenário e traços</summary>
+              <div class="at-dir-bar"><span>Direção de cena (vale pra todos os estilos)</span>
+                <button type="button" class="btn" data-dirx="rand">Aleatório</button><button type="button" class="btn" data-dirx="clear">Limpar</button></div>
+              <div class="at-dir-grid">${D.dir.map(g => `<label>${esc(g.label)} ${sel('d:' + g.key, g.opts, P.dir[g.key], '— como no estilo —')}</label>`).join('')}</div>
+              <label class="at-wide">Detalhe extra (opcional, em inglês) <input type="text" data-o="extra" placeholder="Ex: wearing a red leather jacket" value="${esc(P.extra)}"></label>
+              <div class="at-wide"><div class="at-dir-bar"><span>Traços da pessoa (deixa a semelhança muito melhor com 1 foto só)</span><button type="button" class="btn" data-copy="analysis">Copiar prompt de análise</button></div>
+                <small>1) Copie o prompt de análise e cole no Gemini ou no ChatGPT junto com a sua foto. 2) Cole a resposta aqui. Fica salvo só neste aparelho e entra no começo de todos os prompts.</small>
+                <textarea rows="3" data-o="traits" placeholder="Ex: man, about 28, light olive skin, oval face, thick dark curly hair, short beard...">${esc(P.traits)}</textarea></div>
+            </details>
             <textarea readonly rows="7" aria-label="Prompt"></textarea>
             <div class="at-copy"><button type="button" class="btn orange" data-copy="base">Copiar prompt</button>
               ${st.neg ? '<button type="button" class="btn" data-copy="neg">Copiar prompt negativo</button>' : ''}
               <small>A foto de referência vai junto no gerador; o prompt preserva rosto e cabelo.</small></div>
           </fieldset>`;
-        const ta = $('textarea', det), o = k => $(`[data-o="${k}"]`, det);
-        const upd = () => { ta.value = prompt(st, D.ratio[o('ratio').value][1], D.res[o('res').value][1], o('notext').checked, slot ? o('texto').value : ''); };
-        det.oninput = upd;
+        const ta = $('textarea[aria-label="Prompt"]', det);
+        const upd = () => { ta.value = prompt(st); };
+        det.oninput = e => {
+          const k = e.target.dataset.o; if (!k) return;
+          const v = e.target.value;
+          if (k.startsWith('d:')) { if (v === '') delete P.dir[k.slice(2)]; else P.dir[k.slice(2)] = +v; }
+          else if (k === 'notext') P.notext = e.target.checked;
+          else if (k === 'ratio' || k === 'res') P[k] = +v;
+          else { P[k] = v; if (k === 'traits') try { localStorage.setItem('atlasTraits', v); } catch (err) {} }
+          upd();
+        };
         upd();
         grid.hidden = true; info.hidden = true; det.hidden = false; det.scrollTop = 0;
         $('.at-view', body).scrollTop = 0;
@@ -1273,8 +1307,16 @@ function openAtlas() {
       det.addEventListener('click', e => {
         if (e.target.closest('[data-back]')) return showGrid();
         const d = e.target.closest('[data-d]'); if (d) return show(cur + +d.dataset.d);
+        const x = e.target.closest('[data-dirx]');
+        if (x) { // aleatório sorteia só expressão, rosto, olhar, pose e câmera, igual ao original
+          P.dir = {};
+          if (x.dataset.dirx === 'rand') D.dir.filter(g => ['expr', 'dir', 'gaze', 'pose', 'cam'].includes(g.key)).forEach(g => { P.dir[g.key] = Math.floor(Math.random() * g.opts.length); });
+          D.dir.forEach(g => { $(`[data-o="d:${g.key}"]`, det).value = P.dir[g.key] ?? ''; });
+          $('textarea[aria-label="Prompt"]', det).value = prompt(list[cur]);
+          return;
+        }
         const c = e.target.closest('[data-copy]');
-        if (c) copy(c.dataset.copy === 'neg' ? list[cur].neg : $('textarea', det).value, c);
+        if (c) copy(c.dataset.copy === 'neg' ? list[cur].neg : c.dataset.copy === 'analysis' ? D.analysis : $('textarea[aria-label="Prompt"]', det).value, c);
       });
       $('.at-tree', body).addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { f.cat = b.dataset.c; apply(); } });
       cat.addEventListener('change', () => { f.cat = cat.value; apply(); });

@@ -134,6 +134,16 @@ img { -webkit-user-drag: none; }
 .at-prompt textarea { width: 100%; resize: vertical; font: 11px/1.4 "Courier New", monospace; padding: 6px; border: 0; box-shadow: var(--sunken); background: #fff; }
 .at-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
 .at-copy small { color: #5e5440; }
+.at-dir { margin: 4px 0 10px; }
+.at-dir summary { cursor: pointer; font-weight: bold; padding: 3px 0; }
+.at-dir-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+.at-dir-bar span { flex: 1; min-width: 180px; font-weight: bold; }
+.at-dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 12px; }
+.at-dir-grid label, .at-wide { display: grid; gap: 2px; }
+.at-dir-grid select { width: 100%; }
+.at-wide { margin-top: 8px; }
+.at-wide input, .at-wide textarea { width: 100%; font: inherit; padding: 3px 4px; border: 0; box-shadow: var(--sunken); background: #fff; }
+.at-wide small { color: #5e5440; }
 
 /* post-it de contato (widget de notas) */
 .postit { position: absolute; top: 12px; right: 16px; width: 214px; transform: rotate(1.4deg); color: #2e2608;
