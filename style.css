@@ -301,6 +301,10 @@ img { -webkit-user-drag: none; }
 .card:nth-child(3n) .card-ico { color: var(--teal2); }
 .card-ico svg { width: 40px; height: 40px; filter: drop-shadow(2px 2px 0 rgba(0,0,0,.18)); }
 .card p { padding: 0 10px 12px; }
+.link-card .card-body { display: flex; flex-direction: column; }
+.link-card p { flex: 1; padding-top: 10px; }
+.link-card a { margin: 0 10px 10px; color: #1b2a9e; font-weight: bold; overflow-wrap: anywhere; }
+.link-card a:hover, .link-card a:focus-visible { text-decoration: underline; }
 .groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px 12px; margin-top: 8px; }
 .group { position: relative; padding: 14px 10px 8px; box-shadow: inset 1px 1px var(--face-sh), inset -1px -1px var(--face-hi), inset 2px 2px var(--face-hi), inset -2px -2px var(--face-sh); }
 .group h4 { position: absolute; top: -8px; left: 8px; padding: 0 4px; font-size: 12px; background: var(--face); color: var(--purple); }

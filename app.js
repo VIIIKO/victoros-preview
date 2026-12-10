@@ -1032,40 +1032,58 @@ function openMinas() {
   });
 }
 
-// Links Úteis: pastas por assunto; cada atalho abre o site numa aba nova
+// Links Úteis: um bloco por site (nome, o que faz, link), agrupados por assunto
 const LINKS = [
-  ['Inspiração', [['Behance', 'https://www.behance.net/'], ['Dribbble', 'https://dribbble.com/'], ['Pinterest', 'https://www.pinterest.com/'],
-    ['Savee', 'https://savee.it/'], ['Awwwards', 'https://www.awwwards.com/'], ['Fonts In Use', 'https://fontsinuse.com/']]],
-  ['Fontes', [['Google Fonts', 'https://fonts.google.com/'], ['Fontshare', 'https://www.fontshare.com/'], ['Velvetyne', 'https://velvetyne.fr/'],
-    ['Collletttivo', 'https://www.collletttivo.it/']]],
-  ['Cores', [['Coolors', 'https://coolors.co/'], ['Adobe Color', 'https://color.adobe.com/'], ['Color Hunt', 'https://colorhunt.co/'],
-    ['Happy Hues', 'https://www.happyhues.co/']]],
-  ['Imagens e Mockups', [['Unsplash', 'https://unsplash.com/'], ['Pexels', 'https://www.pexels.com/'], ['Freepik', 'https://www.freepik.com/'],
-    ['Mockups Design', 'https://mockups-design.com/']]],
-  ['Ferramentas', [['Figma', 'https://www.figma.com/'], ['remove.bg', 'https://www.remove.bg/'], ['Squoosh', 'https://squoosh.app/'],
-    ['TinyPNG', 'https://tinypng.com/'], ['SVGOMG', 'https://jakearchibald.github.io/svgomg/']]],
-  ['Inteligência Artificial', [['Claude', 'https://claude.ai/'], ['ChatGPT', 'https://chatgpt.com/'], ['Google Flow', 'https://labs.google/fx/tools/flow'],
-    ['Magnific', 'https://magnific.ai/']]]
+  ['Inspiração', [
+    ['Behance', 'Vitrine de portfólios da Adobe, com projetos completos de marca, campanha e ilustração.', 'https://www.behance.net/'],
+    ['Dribbble', 'Comunidade de designers com recortes de interface, ilustração, ícones e marcas.', 'https://dribbble.com/'],
+    ['Pinterest', 'Painéis de referência visual para montar moodboards por tema.', 'https://www.pinterest.com/'],
+    ['Savee', 'Moodboard limpo, sem anúncio, pra salvar e organizar referências.', 'https://savee.it/'],
+    ['Awwwards', 'Premia os sites com melhor design e interação; ótimo pra referência de web.', 'https://www.awwwards.com/'],
+    ['Fonts In Use', 'Arquivo de projetos reais mostrando qual fonte foi usada em cada peça.', 'https://fontsinuse.com/']]],
+  ['Fontes', [
+    ['Google Fonts', 'Fontes gratuitas e livres para web e impresso.', 'https://fonts.google.com/'],
+    ['Fontshare', 'Fontes gratuitas de qualidade da Indian Type Foundry, liberadas pra uso comercial.', 'https://www.fontshare.com/'],
+    ['Velvetyne', 'Fundição francesa de fontes livres e experimentais.', 'https://velvetyne.fr/'],
+    ['Collletttivo', 'Coletivo italiano de tipógrafos com fontes de código aberto.', 'https://www.collletttivo.it/']]],
+  ['Cores', [
+    ['Coolors', 'Gera paletas de cor na hora e deixa travar as cores que você gostou.', 'https://coolors.co/'],
+    ['Adobe Color', 'Roda de cores com harmonias e extração de paleta a partir de uma imagem.', 'https://color.adobe.com/'],
+    ['Color Hunt', 'Paletas prontas escolhidas pela comunidade.', 'https://colorhunt.co/'],
+    ['Happy Hues', 'Paletas mostradas aplicadas num site de exemplo, pra ver a cor em uso.', 'https://www.happyhues.co/']]],
+  ['Imagens e Mockups', [
+    ['Unsplash', 'Fotos gratuitas em alta resolução.', 'https://unsplash.com/'],
+    ['Pexels', 'Fotos e vídeos gratuitos.', 'https://www.pexels.com/'],
+    ['Pixabay', 'Fotos, vetores, ilustrações e vídeos gratuitos.', 'https://pixabay.com/pt/'],
+    ['Nappy', 'Fotos gratuitas com foco em pessoas negras e pardas, ótimo pra representatividade.', 'https://nappy.co/'],
+    ['Freepik', 'Vetores, PSDs, fotos e ícones, grátis e premium.', 'https://www.freepik.com/'],
+    ['Mockups Design', 'Mockups gratuitos em PSD para apresentar marca e peças.', 'https://mockups-design.com/']]],
+  ['Ícones e Recursos', [
+    ['iconmonstr', 'Ícones simples e gratuitos em SVG, PNG e fonte.', 'https://iconmonstr.com/'],
+    ['Nohat', 'Recursos gratuitos para designer: PNGs sem fundo, vetores, fontes e ícones.', 'https://nohat.cc/']]],
+  ['Ferramentas', [
+    ['Figma', 'Design de interface e protótipos colaborativos direto no navegador.', 'https://www.figma.com/'],
+    ['remove.bg', 'Tira o fundo de uma foto automaticamente.', 'https://www.remove.bg/'],
+    ['Squoosh', 'Comprime e converte imagens (WebP, AVIF) no próprio navegador.', 'https://squoosh.app/'],
+    ['TinyPNG', 'Comprime PNG, JPG e WebP sem perda visível.', 'https://tinypng.com/'],
+    ['SVGOMG', 'Limpa e otimiza arquivos SVG.', 'https://jakearchibald.github.io/svgomg/']]],
+  ['Inteligência Artificial', [
+    ['Claude', 'Assistente de IA da Anthropic para texto, código e análise.', 'https://claude.ai/'],
+    ['ChatGPT', 'Assistente de IA da OpenAI.', 'https://chatgpt.com/'],
+    ['Google Flow', 'Ferramenta do Google para criar vídeos com IA.', 'https://labs.google/fx/tools/flow'],
+    ['Magnific', 'Aumenta e refina imagens com IA.', 'https://magnific.ai/']]]
 ];
 function openLinks() {
+  const host = u => new URL(u).hostname.replace(/^www\./, '') + new URL(u).pathname.replace(/\/$/, '');
   openWin('links', {
-    title: 'Links Úteis', icon: 'link', w: 600, h: 440,
-    menu: ['Arquivo', 'Editar', 'Exibir', 'Favoritos', 'Ajuda'],
-    build(body, w) {
-      const show = cat => {
-        body.innerHTML = `<div class="explorer">${toolbar(cat ? 'folder' : 'link', 'C:\\Victor\\Links Úteis' + (cat ? '\\' + cat[0] : ''), !!cat)}
-          <div class="well"><div class="infobar"><i>i</i>${cat ? 'Clique num atalho para abrir o site numa aba nova.' : 'Os sites que eu mais uso no dia a dia de design, separados por assunto.'}</div>
-          <div class="files"></div></div></div>`;
-        const files = $('.files', body);
-        (cat ? cat[1] : LINKS).forEach(it => {
-          const b = el(`<button type="button" class="file"${cat ? ` title="${esc(it[1])}"` : ''}>${ico(cat ? 'link' : 'folder', 48)}<span>${esc(it[0])}</span></button>`);
-          fileLike(b, files, cat ? () => window.open(it[1], '_blank', 'noopener') : () => show(it));
-          files.append(b);
-        });
-        $('[data-up]', body).addEventListener('click', () => show(null));
-        if (w.task) setTitle(w, cat ? `${cat[0]} — Links Úteis` : 'Links Úteis'); // na 1ª montagem a janela ainda não tem botão na barra
-      };
-      show(null);
+    title: 'Links Úteis', icon: 'link', w: 840, h: 620,
+    status: `${LINKS.reduce((n, g) => n + g[1].length, 0)} sites · abrem numa aba nova`,
+    build(body) {
+      body.innerHTML = `<div class="pad">${LINKS.map(([cat, items], k) => `
+        <div class="h-sec"${k ? ' style="margin-top:24px"' : ''}>${esc(cat)}</div>
+        <div class="cards">${items.map(([n, d, u]) => `<article class="card link-card"><div class="card-h">${esc(n)}</div>
+          <div class="card-body"><p>${esc(d)}</p><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(host(u))} ↗</a></div></article>`).join('')}</div>`).join('')}
+      </div>`;
     }
   });
 }
