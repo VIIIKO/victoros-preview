@@ -34,7 +34,7 @@ button { font: inherit; color: inherit; background: none; border: 0; border-radi
 a { color: inherit; }
 img { -webkit-user-drag: none; }
 [hidden] { display: none !important; }
-:focus-visible { outline: 1px dotted var(--ink); outline-offset: -4px; }
+:focus-visible { outline: 2px dotted var(--ink); outline-offset: -4px; }
 .win:focus, .win:focus-visible { outline: none; }
 
 .ico16, .ico20, .ico32, .ico48 { display: inline-block; flex: none; }
@@ -210,8 +210,8 @@ img { -webkit-user-drag: none; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 80px; height: 24px; padding: 0 12px;
   font: 12px var(--ui); color: var(--ink); text-decoration: none; background: var(--face); box-shadow: var(--raised); }
 .btn:active { box-shadow: var(--sunken); padding-top: 2px; padding-left: 14px; }
-.btn.orange { font-weight: bold; color: #fff; background: var(--orange); box-shadow: inset -1px -1px #3d1806, inset 1px 1px #ffd2a6, inset -2px -2px #a44c14, inset 2px 2px #f9ae72; }
-.btn.teal { font-weight: bold; color: #fff; background: var(--teal); box-shadow: inset -1px -1px #0f302b, inset 1px 1px #b6efe5, inset -2px -2px #236258, inset 2px 2px #7fd6c8; }
+.btn.orange { font-weight: bold; color: var(--ink); background: var(--orange); box-shadow: inset -1px -1px #3d1806, inset 1px 1px #ffd2a6, inset -2px -2px #a44c14, inset 2px 2px #f9ae72; }
+.btn.teal { font-weight: bold; color: var(--ink); background: var(--teal); box-shadow: inset -1px -1px #0f302b, inset 1px 1px #b6efe5, inset -2px -2px #236258, inset 2px 2px #7fd6c8; }
 .btn.orange:active, .btn.teal:active { box-shadow: inset 1px 1px rgba(0,0,0,.6), inset 2px 2px rgba(0,0,0,.25); }
 
 /* ---------- explorer ---------- */
@@ -250,8 +250,8 @@ img { -webkit-user-drag: none; }
 
 /* ---------- visualizador ---------- */
 .viewer { display: flex; flex-direction: column; height: 100%; }
-.viewer-stage { flex: 1; min-height: 0; display: grid; place-items: center; padding: 14px; background: #1d1838; box-shadow: var(--sunken); }
-.viewer-stage img { max-width: 100%; max-height: 100%; background: #fff; box-shadow: 4px 4px 0 rgba(0,0,0,.5); }
+.viewer-stage { flex: 1; min-height: 0; position: relative; overflow: hidden; background: #1d1838; box-shadow: var(--sunken); }
+.viewer-stage img { position: absolute; inset: 0; margin: auto; max-width: calc(100% - 28px); max-height: calc(100% - 28px); background: #fff; box-shadow: 4px 4px 0 rgba(0,0,0,.5); }
 .viewer-bar { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 4px 2px; }
 .viewer-bar .btn { min-width: 36px; padding: 0 8px; }
 
@@ -433,7 +433,7 @@ li.open > .sm-sub { display: block; }
 .b-acts:empty { display: none; }
 .b-acts .btn { text-align: left; }
 #buddy-btn { height: 28px; width: 30px; display: grid; place-items: center; padding: 0; box-shadow: var(--thin-sunken); }
-.card95 { position: absolute; z-index: 7000; width: 210px; background: var(--face); box-shadow: var(--raised), 4px 6px 0 rgba(0,0,0,.35);
+.card95 { position: absolute; z-index: 5; width: 210px; background: var(--face); box-shadow: var(--raised), 4px 6px 0 rgba(0,0,0,.35);
   transform: rotate(var(--r, 0deg)); cursor: pointer; transition: transform .15s; overflow: hidden; }
 .card95:hover, .card95:focus-visible { transform: rotate(0deg) scale(1.04); }
 .c-bar { display: flex; align-items: center; gap: 4px; height: 20px; padding: 0 2px 0 3px; color: #fff; background: var(--purple); font-size: 11px; font-weight: bold; }
@@ -489,7 +489,12 @@ li.open > .sm-sub { display: block; }
   #startbtn, #tray { height: 32px; }
   .win { padding: 3px; }
   .win-bar { height: 30px; }
-  .win-btns button { width: 26px; height: 22px; }
+  .win-btns button { width: 40px; height: 28px; }
+  .viewer-bar .btn { min-width: 48px; min-height: 40px; }
+  .pi-bar { height: 34px; } .pi-min { width: 40px; height: 32px; }
+  .pi-body a { min-height: 36px; }
+  .c-bar { height: 32px; } .c-x { width: 36px; height: 28px; }
+  #tasks { overflow-x: auto; scrollbar-width: none; } #tasks button { flex: none; }
   .win-btns .b-max { display: none; }
   .paint { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; }
   .tools { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }

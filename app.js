@@ -9,36 +9,43 @@
 // tag/desc = texto de cabeçalho que aparece ao abrir a pasta.
 // logo = arquivo em assets/logos: vira o ícone da pasta e liga a marca às peças em Marcas Atendidas.
 const PROJECTS = [
-  { dir: 'alpha-bull', logo: 'alpha-bull', n: 5, name: 'Alpha Bull', tag: 'Social Media', desc: 'Peças de campanha e social media para a marca.' },
-  { dir: 'alpha-shopping', logo: 'alpha-shopping', n: 4, name: 'Alpha Shopping', tag: 'Social Media', desc: 'Social media e campanhas para o shopping e seus parceiros.' },
-  { dir: 'isso-e-coisa-de-mae', logo: 'alpha-shopping', n: 5, name: 'Isso é Coisa de Mãe', tag: 'Campanha · Alpha Shopping', desc: 'Campanha sazonal para o Alpha Shopping.' },
-  { dir: 'silvana-giovanelli', logo: 'silvana-giovanelli', n: 5, name: 'Silvana Giovanelli', tag: 'Identidade Visual · Social Media', desc: 'Identidade visual e social media.' },
-  { dir: 'fse-festival-da-cidade', logo: 'feira-da-se', n: 5, name: 'Feira da Sé + Festival da Cidade', tag: 'Eventos · Social Media', desc: 'Comunicação e social media para a Feira da Sé e o Festival da Cidade.' },
-  { dir: 'fse-edicao-especial-sao-joao', logo: 'feira-da-se', n: 5, name: 'Feira da Sé — São João', tag: 'Eventos · Campanha', desc: 'Edição especial de São João da Feira da Sé.' },
-  { dir: 'festival-eta-e-o-tchan-30-anos', logo: 'festival-eta-tochar-30', n: 4, name: 'Festival ETA — É o Tchan 30 Anos', tag: 'Eventos', desc: 'Peças de divulgação do festival.' },
-  { dir: 'festival-eta-parangole', n: 3, name: 'Festival ETA — Parangolé', tag: 'Eventos', desc: 'Peças de divulgação do festival.' },
-  { dir: 'jovem-pan', logo: 'jovem-pan', n: 5, name: 'Jovem Pan', tag: 'Social Media', desc: 'Social media e programação para a rádio.' },
-  { dir: 'reveillon-miami-2023', logo: 'reveillon-miami-2023', n: 4, name: 'Réveillon Miami 2023', tag: 'Eventos', desc: 'Comunicação do Réveillon Miami 2023.' },
-  { dir: 'planeta-band', n: 4, name: 'Planeta Band', tag: 'Social Media', desc: 'Peças de social media.' },
-  { dir: 'yba-do-quintal', logo: 'yba', n: 5, name: 'Ybá do Quintal', tag: 'Social Media', desc: 'Peças de social media.' },
-  { dir: 'escola-tempo-de-crianca', n: 5, name: 'Escola Tempo de Criança', tag: 'Social Media', desc: 'Campanhas e social media para a escola.' },
-  { dir: 'ricardo-maia', logo: 'ricardo-maia-deputado-federal', n: 2, name: 'Ricardo Maia', tag: 'Marketing Político · Jul 2025', desc: 'Peças para o Deputado Federal Ricardo Maia, pela Bereguedê Publicidade.' },
-  { dir: 'jilson-cardoso', logo: 'jilsoncardoso', n: 3, name: 'Jilson Cardoso', tag: 'Marketing Político · Jul 2025', desc: 'Peças de social media para Jilson Cardoso, pela Bereguedê Publicidade.' },
-  { dir: 'prefeitura-canudos', logo: 'prefeitura-canudos', n: 5, name: 'Prefeitura de Canudos', tag: 'Institucional · Jul 2025', desc: 'Social media e comunicação institucional da Prefeitura de Canudos (BA), pela Bereguedê Publicidade.' },
-  { dir: 'prefeitura-santana', logo: 'prefeitura-santana', n: 6, name: 'Prefeitura de Santana', tag: 'Institucional · Jul–Ago 2025', desc: 'Social media da Prefeitura de Santana (BA), pela Bereguedê Publicidade: carrosséis, campanhas de datas, feed e stories.' },
+  { dir: 'prefeitura-santana', logo: 'prefeitura-santana', n: 412, name: 'Prefeitura de Santana', tag: 'Institucional · 2025–2026', desc: 'Social media da Prefeitura de Santana (BA), pela Bereguedê Publicidade: carrosséis, tabelas de campeonato, campanhas de datas, feed e stories.' },
+  { dir: 'prefeitura-canudos', logo: 'prefeitura-canudos', n: 17, name: 'Prefeitura de Canudos', tag: 'Institucional · Jul 2025', desc: 'Social media e comunicação institucional da Prefeitura de Canudos (BA), pela Bereguedê Publicidade.' },
+  { dir: 'prefeitura-ribeira-do-amparo', logo: 'prefeitura-ribeira-do-amparo', n: 8, name: 'Prefeitura de Ribeira do Amparo', tag: 'Institucional · Jul 2025', desc: 'Social media da Prefeitura de Ribeira do Amparo (BA), pela Bereguedê Publicidade.' },
+  { dir: 'alpha-bull', logo: 'alpha-bull', n: 72, name: 'Alpha Bull', tag: 'Social Media', desc: 'Peças de campanha e social media para a marca, pela La’pomme.' },
+  { dir: 'alpha-shopping', logo: 'alpha-shopping', n: 76, name: 'Alpha Shopping', tag: 'Social Media', desc: 'Social media e campanhas para o shopping e seus parceiros, pela La’pomme.' },
+  { dir: 'isso-e-coisa-de-mae', logo: 'alpha-shopping', n: 6, name: 'Isso é Coisa de Mãe', tag: 'Campanha · Alpha Shopping', desc: 'Campanha sazonal para o Alpha Shopping.' },
+  { dir: 'silvana-giovanelli', logo: 'silvana-giovanelli', n: 33, name: 'Silvana Giovanelli', tag: 'Identidade Visual · Social Media', desc: 'Identidade visual e social media.' },
+  { dir: 'fse-festival-da-cidade', logo: 'feira-da-se', n: 18, name: 'Feira da Sé + Festival da Cidade', tag: 'Eventos · Social Media', desc: 'Comunicação e social media para a Feira da Sé e o Festival da Cidade, pelo Instituto ACM.' },
+  { dir: 'fse-edicao-especial-sao-joao', logo: 'feira-da-se', n: 45, name: 'Feira da Sé — São João', tag: 'Eventos · Campanha', desc: 'Edição especial de São João da Feira da Sé, pelo Instituto ACM.' },
+  { dir: 'feira-da-se-jul-2022', logo: 'feira-da-se', n: 14, name: 'Feira da Sé — Julho 2022', tag: 'Eventos · Social Media · Jul 2022', desc: 'Feed, stories e peças da Feira da Sé, pelo Instituto ACM.' },
+  { dir: 'jovem-pan', logo: 'jovem-pan', n: 19, name: 'Jovem Pan', tag: 'Social Media', desc: 'Social media e programação para a rádio, pelo Instituto ACM.' },
+  { dir: 'globo-fm', logo: 'gfm-90-1', n: 28, name: 'GFM 90.1', tag: 'Social Media · Rádio', desc: 'Social media para a rádio GFM 90.1, pelo Instituto ACM.' },
+  { dir: 'festival-eta-e-o-tchan-30-anos', logo: 'festival-eta-tochar-30', n: 23, name: 'Festival ETA — É o Tchan 30 Anos', tag: 'Eventos', desc: 'Peças de divulgação do festival.' },
+  { dir: 'festival-eta-parangole', n: 25, name: 'Festival ETA — Parangolé', tag: 'Eventos', desc: 'Peças de divulgação do festival.' },
+  { dir: 'reveillon-miami-2023', logo: 'reveillon-miami-2023', n: 41, name: 'Réveillon Miami 2023', tag: 'Eventos', desc: 'Comunicação do Réveillon Miami 2023.' },
+  { dir: 'planeta-band', n: 62, name: 'Planeta Band', tag: 'Social Media', desc: 'Peças de social media.' },
+  { dir: 'yba-do-quintal', logo: 'yba', n: 62, name: 'Ybá do Quintal', tag: 'Social Media', desc: 'Peças de social media.' },
+  { dir: 'escola-tempo-de-crianca', n: 42, name: 'Escola Tempo de Criança', tag: 'Social Media', desc: 'Campanhas e social media para a escola.' },
+  { dir: 'colegio-bunny', logo: 'bunny', n: 16, name: 'Colégio Bunny', tag: 'Social Media · Educação', desc: 'Campanhas e social media para a escola.' },
+  { dir: 'oca', n: 187, name: 'OCA', tag: 'Social Media · Restaurante', desc: 'Peças de social media para o restaurante.' },
+  { dir: 'unisol', n: 101, name: 'UNISOL Bahia', tag: 'Social Media · Institucional', desc: 'Datas comemorativas, social media e peças institucionais para a UNISOL Bahia.' },
+  { dir: 'doc2doctor', n: 18, name: 'Doc2Doctor', tag: 'Social Media · Saúde', desc: 'Peças de social media.' },
+  { dir: 'nitro-imob', logo: 'nitro-imob', n: 7, name: 'Nitro Imob', tag: 'Social Media · Imobiliário', desc: 'Peças para o mercado imobiliário, pela Nitro Company.' },
+  { dir: 'rabit', logo: 'rabit', n: 11, name: 'Rabit', tag: 'Social Media · App', desc: 'Cards para o app Rabit.' },
+  { dir: 'social-media-e-email-mkt', logo: 'carna-valito', n: 7, name: 'Carnavalito: Social Media & E-mail', tag: 'Social Media · E-mail', desc: 'Peças de social media e e-mail marketing, pela Inovamídia.' },
   { dir: 'produtos', n: 5, name: 'Produtos', tag: 'Produto', desc: 'Peças de divulgação de produtos.' },
-  { dir: 'social-media-e-email-mkt', n: 2, name: 'Social Media & E-mail Mkt', tag: 'Social Media · E-mail', desc: 'Peças de social media e e-mail marketing.' },
   { dir: 'diversos', n: 2, name: 'Diversos', tag: 'Diversos', desc: 'Outros trabalhos.' }
 ];
 
 const LOGOS = [
   ['Festival ETA — É o Tchan 30 Anos', 'festival-eta-tochar-30'], ['GFM 90.1', 'gfm-90-1'], ['Ginga Entretenimento', 'ginga-entretenimento'],
   ['Itaipava Arena Fonte Nova', 'itaipava-arena-fonte-nova'], ['Jilson Cardoso', 'jilsoncardoso'], ['Jovem Pan', 'jovem-pan'],
-  ['Nitro Imob', 'nitro-imob'], ['Prefeitura Canudos', 'prefeitura-canudos'], ['Prefeitura Ribeira do Amparo', 'prefeitura-ribeira-do-amparo'],
-  ['Prefeitura Santana', 'prefeitura-santana'], ['Rabit', 'rabit'], ['Réveillon Miami 2023', 'reveillon-miami-2023'],
+  ['Nitro Imob', 'nitro-imob'], ['Prefeitura de Canudos', 'prefeitura-canudos'], ['Prefeitura de Ribeira do Amparo', 'prefeitura-ribeira-do-amparo'],
+  ['Prefeitura de Santana', 'prefeitura-santana'], ['Rabit', 'rabit'], ['Réveillon Miami 2023', 'reveillon-miami-2023'],
   ['Ricardo Maia Deputado Federal', 'ricardo-maia-deputado-federal'], ['Silvana Giovanelli', 'silvana-giovanelli'], ['Ybá', 'yba'],
   ['Alpha Bull', 'alpha-bull'], ['Alpha Shopping', 'alpha-shopping'], ['Black Pepper Hamburgueria', 'black-pepper-hamburgueria'],
-  ['Bunny', 'bunny'], ['Carna Valito', 'carna-valito'], ['Feira da Sé', 'feira-da-se']
+  ['Bunny', 'bunny'], ['Carnavalito', 'carna-valito'], ['Feira da Sé', 'feira-da-se']
 ];
 
 const SKILLS = [
@@ -73,7 +80,7 @@ const EDU = [
 ];
 // currículo em PDF (gerado por curriculo-ascii/build.py)
 const CV_PDF = 'assets/curriculo/Victor-Nascimento-Barbosa-Curriculo.pdf';
-// e-mail e telefone só existem em tempo de execução, nunca no HTML (anti-scraper, igual ao site anterior)
+// e-mail e telefone montados em tempo de execução (também estão no JSON-LD e no simples.html, de propósito: SEO)
 const rev = s => s.split('').reverse().join('');
 const getEm = () => [rev('rotciv'), rev('otnemicsan'), rev('asobrab')].join('.') + String.fromCharCode(64) + rev('liamg') + rev('moc.');
 const getPh = () => rev('4400059991755');
@@ -639,10 +646,10 @@ function openProjetos() {
     build(body) {
       body.innerHTML = `<div class="explorer">${toolbar('folder', ROOT, false)}
         <div class="well"><div class="infobar"><i>i</i>Peças de branding, campanhas e social media para marcas de diferentes segmentos — de negócios locais a grandes contas.</div>
-        <div class="files" role="list"></div></div></div>`;
+        <div class="files"></div></div></div>`;
       const files = $('.files', body);
       const add = (icon, name, open) => {
-        const b = el(`<button type="button" class="file" role="listitem">${ico(icon, 48)}<span>${esc(name)}</span></button>`);
+        const b = el(`<button type="button" class="file">${ico(icon, 48)}<span>${esc(name)}</span></button>`);
         fileLike(b, files, open);
         files.append(b);
       };
@@ -654,7 +661,7 @@ function openProjetos() {
 
 function thumbsHTML(list, cls = '') {
   return `<div class="thumbs ${cls}">${list.map((it, i) =>
-    `<button type="button" class="thumb" data-i="${i}"><img src="${it.src}" alt="${esc(it.alt)}" loading="lazy" decoding="async"><span>${esc(it.file)}</span></button>`).join('')}</div>`;
+    `<button type="button" class="thumb" data-i="${i}"><img src="${it.thumb || it.src}" alt="${esc(it.alt)}" loading="lazy" decoding="async"><span>${esc(it.file)}</span></button>`).join('')}</div>`;
 }
 
 // janela de pasta: cabeçalho (título, tags, texto) + miniaturas que abrem no visualizador
@@ -679,7 +686,7 @@ function folderWin(id, icon, name, tags, desc, list, cls = '', pick = openViewer
 }
 
 const pieces = p => Array.from({ length: p.n }, (_, i) => ({
-  src: `assets/projetos/${p.dir}/${pad(i + 1)}.webp`, file: `${pad(i + 1)}.webp`, alt: `${p.tag.split(' · ')[0]} — peça ${i + 1} de ${p.n} para ${p.name}`
+  src: `assets/projetos/${p.dir}/${pad(i + 1)}.webp`, thumb: `assets/projetos/${p.dir}/t/${pad(i + 1)}.webp`, file: `${pad(i + 1)}.webp`, alt: `${p.tag.split(' · ')[0]} — peça ${i + 1} de ${p.n} para ${p.name}`
 }));
 
 function openProject(p) {
@@ -1048,10 +1055,10 @@ function openLinks() {
       const show = cat => {
         body.innerHTML = `<div class="explorer">${toolbar(cat ? 'folder' : 'link', 'C:\\Victor\\Links Úteis' + (cat ? '\\' + cat[0] : ''), !!cat)}
           <div class="well"><div class="infobar"><i>i</i>${cat ? 'Clique num atalho para abrir o site numa aba nova.' : 'Os sites que eu mais uso no dia a dia de design, separados por assunto.'}</div>
-          <div class="files" role="list"></div></div></div>`;
+          <div class="files"></div></div></div>`;
         const files = $('.files', body);
         (cat ? cat[1] : LINKS).forEach(it => {
-          const b = el(`<button type="button" class="file" role="listitem"${cat ? ` title="${esc(it[1])}"` : ''}>${ico(cat ? 'link' : 'folder', 48)}<span>${esc(it[0])}</span></button>`);
+          const b = el(`<button type="button" class="file"${cat ? ` title="${esc(it[1])}"` : ''}>${ico(cat ? 'link' : 'folder', 48)}<span>${esc(it[0])}</span></button>`);
           fileLike(b, files, cat ? () => window.open(it[1], '_blank', 'noopener') : () => show(it));
           files.append(b);
         });
@@ -1234,14 +1241,14 @@ function openAtlas() {
           </fieldset>`;
         const ta = $('textarea', det), o = k => $(`[data-o="${k}"]`, det);
         const upd = () => { ta.value = prompt(st, D.ratio[o('ratio').value][1], D.res[o('res').value][1], o('notext').checked, slot ? o('texto').value : ''); };
-        det.addEventListener('input', upd);
+        det.oninput = upd;
         upd();
         grid.hidden = true; info.hidden = true; det.hidden = false; det.scrollTop = 0;
         $('.at-view', body).scrollTop = 0;
       }
       const copy = async (text, b) => {
         try { await navigator.clipboard.writeText(text); }
-        catch (e) { const t = $('textarea', det); t.focus(); t.select(); document.execCommand('copy'); }
+        catch (e) { const t = el('<textarea></textarea>'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
         const old = b.textContent; b.textContent = 'Copiado! ✓'; setTimeout(() => { b.textContent = old; }, 1500);
       };
       grid.addEventListener('click', e => { const c = e.target.closest('.at-card'); if (c) show(+c.dataset.i); });
@@ -1373,7 +1380,7 @@ const DESK = ['projetos', 'sobre', 'competencias', 'experiencia', 'contato', 'cu
 const iconsEl = $('#icons');
 DESK.forEach(id => {
   const a = APPS[id];
-  const b = el(`<button type="button" class="dicon" role="listitem" data-id="${id}">${ico(a.icon, 48)}<span>${esc(a.label)}</span></button>`);
+  const b = el(`<button type="button" class="dicon" data-id="${id}">${ico(a.icon, 48)}<span>${esc(a.label)}</span></button>`);
   b.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
     e.stopPropagation();
@@ -1392,7 +1399,7 @@ DESK.forEach(id => {
       if (!moved && ev.type === 'pointerup') openApp(id); // um clique abre; arrastar só move
     });
   });
-  b.addEventListener('keydown', e => { if (e.key === 'Enter') openApp(id); });
+  b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openApp(id); } });
   iconsEl.append(b);
 });
 
@@ -1488,7 +1495,7 @@ const setCat = open => { catLi.classList.toggle('open', open); catBtn.setAttribu
 // só mouse abre/fecha por passar por cima; no toque, o toque também dispara "entrou" e o clique logo fecharia
 catLi.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setCat(true); });
 catLi.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') setCat(false); });
-catBtn.addEventListener('click', () => setCat(!catLi.classList.contains('open')));
+catBtn.addEventListener('click', e => setCat(e.pointerType === 'mouse' || !catLi.classList.contains('open')));
 
 function toggleStart(open = startMenu.hidden) {
   startMenu.hidden = !open;
@@ -1515,7 +1522,7 @@ document.addEventListener('pointerdown', e => {
   if (!e.target.closest('#ctxmenu')) $('#ctxmenu').hidden = true;
   if (!e.target.closest('#clockpop, #tray')) $('#clockpop').hidden = true;
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const was = !startMenu.hidden; closeMenus(); if (was) startBtn.focus(); } });
 
 /* ================= RELÓGIO (hora do computador de quem visita) ================= */
 
@@ -1587,8 +1594,12 @@ addEventListener('resize', () => {
   for (const w of wins.values()) {
     if (isMobile() && !w.o.dialog) w.node.classList.add('max');
     const n = w.node;
-    n.style.left = clamp(n.offsetLeft, 80 - n.offsetWidth, desk.clientWidth - 80) + 'px';
-    n.style.top = clamp(n.offsetTop, 0, Math.max(0, desk.clientHeight - 34)) + 'px';
+    if (!n.classList.contains('max')) {
+      if (n.offsetWidth > desk.clientWidth) n.style.width = desk.clientWidth + 'px';
+      if (n.offsetHeight > desk.clientHeight) n.style.height = desk.clientHeight + 'px';
+    }
+    n.style.left = clamp(n.offsetLeft, 0, Math.max(0, desk.clientWidth - n.offsetWidth)) + 'px'; // navegador encolheu: janela volta inteira pra tela
+    n.style.top = clamp(n.offsetTop, 0, Math.max(0, desk.clientHeight - n.offsetHeight)) + 'px';
   }
   syncMax();
 });
@@ -1912,9 +1923,9 @@ console.assert(Object.keys(POSES).every(k => { try { pose(el(BUDDY_SVG), k); ret
 
 const pick = a => a[Math.random() * a.length | 0];
 const BUDDY_TIPS = [
-  'Dá dois cliques numa pasta pra abrir os projetos.',
+  'Um clique numa pasta abre os projetos.',
   'No "Sobre mim" dá pra rabiscar por cima com lápis, pincel e spray.',
-  'Arrasta as janelas pela barra azul. Pelo cantinho de baixo dá pra mudar o tamanho.',
+  'Arrasta as janelas pela barra roxa. Pelo cantinho de baixo dá pra mudar o tamanho.',
   'Botão direito no desktop abre um menu escondido.',
   'Clica no relógio pra ver o calendário.',
   'O Victor tá aberto a vagas e freelas, híbrido ou remoto. Fica a dica!',
@@ -1939,13 +1950,13 @@ const CARD_KINDS = [
   () => {
     const p = pick(PROJECTS);
     return { title: p.name, icon: pIcon(p), line: pick(['Olha esse projeto!', 'Esse aqui ficou massa.', ...TOSS_LINES]),
-      html: `<img class="c-thumb" src="assets/projetos/${p.dir}/01.webp" alt=""><b>${esc(p.name)}</b><small>${esc(p.tag)} · ${p.n} peças</small>`,
+      html: `<img class="c-thumb" src="assets/projetos/${p.dir}/t/01.webp" alt=""><b>${esc(p.name)}</b><small>${esc(p.tag)} · ${p.n} peças</small>`,
       open: () => openProject(p) };
   },
   () => {
     const p = pick(PROJECTS);
     return { title: p.name, icon: pIcon(p), line: pick(TOSS_LINES),
-      html: `<img class="c-thumb" src="assets/projetos/${p.dir}/${pad(1 + (Math.random() * p.n | 0))}.webp" alt=""><b>${esc(p.name)}</b><small>Clica pra abrir a pasta</small>`,
+      html: `<img class="c-thumb" src="assets/projetos/${p.dir}/t/${pad(1 + (Math.random() * p.n | 0))}.webp" alt=""><b>${esc(p.name)}</b><small>Clica pra abrir a pasta</small>`,
       open: () => openProject(p) };
   },
   () => {
@@ -1956,7 +1967,7 @@ const CARD_KINDS = [
     html: '<p><b>Bora trabalhar junto?</b></p><p>O Victor tá aberto a vagas e freelas, híbrido ou remoto.</p><small>Clica pra ver os contatos</small>',
     open: () => openApp('contato') }),
   () => ({ title: 'Currículo.pdf', icon: 'cv', line: 'Leva o currículo dele!',
-    html: '<p><b>Currículo em PDF</b></p><p>Experiência, projetos e contato em 2 páginas.</p><small>Clica pra baixar</small>', open: openCurriculo }),
+    html: '<p><b>Currículo em PDF</b></p><p>Experiência, projetos e contato em 2 páginas.</p><small>Clica pra abrir</small>', open: openCurriculo }),
   () => ({ title: 'Sobre mim', icon: 'paint', line: 'Quer conhecer o Victor?',
     html: '<p><b>Quem é o Victor?</b></p><p>Diretor de Arte, Salvador, BA. Tem foto e rabisco no Paint.</p>', open: () => openApp('sobre') }),
   ...(playlistId() ? [() => ({ title: 'Rádio do Victor', icon: 'music', line: 'Bota um som aí!',
@@ -2032,14 +2043,16 @@ const buddy = (() => {
     desk.append(card);
     const DW = desk.clientWidth, DH = desk.clientHeight, cw = card.offsetWidth, ch = card.offsetHeight;
     const br = { x: root.offsetLeft, y: root.offsetTop, w: root.offsetWidth, h: root.offsetHeight };
-    let x = 0, y = 0;
-    for (let t = 0; t < 12; t++) { // evita a coluna de ícones, o mascote e os outros cards
-      x = clamp(Math.round((isMobile() ? 10 : 120) + Math.random() * (DW - cw - (isMobile() ? 20 : 150))), 8, DW - cw - 8);
+    let x = 0, y = 0, free = false;
+    const box = n => ({ x: n.offsetLeft, y: n.offsetTop, w: n.offsetWidth, h: n.offsetHeight });
+    const hit = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+    const taken = [br, ...$$('.card95').filter(c => c !== card).map(box), ...$$('.dicon').map(n => { const r = n.getBoundingClientRect(), d = desk.getBoundingClientRect(); return { x: r.left - d.left, y: r.top - d.top, w: r.width, h: r.height }; })];
+    for (let t = 0; t < 30 && !free; t++) { // evita ícones, o mascote e os outros cards
+      x = clamp(Math.round(8 + Math.random() * (DW - cw - 16)), 8, DW - cw - 8);
       y = clamp(Math.round(16 + Math.random() * (DH - ch - 40)), 8, DH - ch - 8);
-      const hit = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
-      const me = { x, y, w: cw, h: ch };
-      if (!hit(me, br) && !$$('.card95').some(c => c !== card && hit(me, { x: c.offsetLeft, y: c.offsetTop, w: c.offsetWidth, h: c.offsetHeight }))) break;
+      free = !taken.some(o => hit({ x, y, w: cw, h: ch }, o));
     }
+    if (!free) { card.remove(); busy--; set('idle'); return say(pick(BUDDY_TIPS)); } // sem lugar livre: só dá uma dica
     const r = Math.round(Math.random() * 14 - 7);
     card.style.cssText = `left:${x}px;top:${y}px;--r:${r}deg`; card.dataset.r = r;
     if (!reduceMotion()) {
