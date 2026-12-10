@@ -7,31 +7,32 @@
 
 // Cada pasta de projeto: dir = pasta em assets/projetos, n = quantidade de imagens (01.webp, 02.webp...)
 // tag/desc = texto de cabeçalho que aparece ao abrir a pasta.
+// logo = arquivo em assets/logos: vira o ícone da pasta e liga a marca às peças em Marcas Atendidas.
 const PROJECTS = [
-  { dir: 'alpha-bull', n: 5, name: 'Alpha Bull', tag: 'Social Media', desc: 'Peças de campanha e social media para a marca.' },
-  { dir: 'alpha-shopping', n: 4, name: 'Alpha Shopping', tag: 'Social Media', desc: 'Social media e campanhas para o shopping e seus parceiros.' },
-  { dir: 'isso-e-coisa-de-mae', n: 5, name: 'Isso é Coisa de Mãe', tag: 'Campanha · Alpha Shopping', desc: 'Campanha sazonal para o Alpha Shopping.' },
-  { dir: 'silvana-giovanelli', n: 5, name: 'Silvana Giovanelli', tag: 'Identidade Visual · Social Media', desc: 'Identidade visual e social media.' },
-  { dir: 'fse-festival-da-cidade', n: 5, name: 'Feira da Sé + Festival da Cidade', tag: 'Eventos · Social Media', desc: 'Comunicação e social media para a Feira da Sé e o Festival da Cidade.' },
-  { dir: 'fse-edicao-especial-sao-joao', n: 5, name: 'Feira da Sé — São João', tag: 'Eventos · Campanha', desc: 'Edição especial de São João da Feira da Sé.' },
-  { dir: 'festival-eta-e-o-tchan-30-anos', n: 4, name: 'Festival ETA — É o Tchan 30 Anos', tag: 'Eventos', desc: 'Peças de divulgação do festival.' },
+  { dir: 'alpha-bull', logo: 'alpha-bull', n: 5, name: 'Alpha Bull', tag: 'Social Media', desc: 'Peças de campanha e social media para a marca.' },
+  { dir: 'alpha-shopping', logo: 'alpha-shopping', n: 4, name: 'Alpha Shopping', tag: 'Social Media', desc: 'Social media e campanhas para o shopping e seus parceiros.' },
+  { dir: 'isso-e-coisa-de-mae', logo: 'alpha-shopping', n: 5, name: 'Isso é Coisa de Mãe', tag: 'Campanha · Alpha Shopping', desc: 'Campanha sazonal para o Alpha Shopping.' },
+  { dir: 'silvana-giovanelli', logo: 'silvana-giovanelli', n: 5, name: 'Silvana Giovanelli', tag: 'Identidade Visual · Social Media', desc: 'Identidade visual e social media.' },
+  { dir: 'fse-festival-da-cidade', logo: 'feira-da-se', n: 5, name: 'Feira da Sé + Festival da Cidade', tag: 'Eventos · Social Media', desc: 'Comunicação e social media para a Feira da Sé e o Festival da Cidade.' },
+  { dir: 'fse-edicao-especial-sao-joao', logo: 'feira-da-se', n: 5, name: 'Feira da Sé — São João', tag: 'Eventos · Campanha', desc: 'Edição especial de São João da Feira da Sé.' },
+  { dir: 'festival-eta-e-o-tchan-30-anos', logo: 'festival-eta-tochar-30', n: 4, name: 'Festival ETA — É o Tchan 30 Anos', tag: 'Eventos', desc: 'Peças de divulgação do festival.' },
   { dir: 'festival-eta-parangole', n: 3, name: 'Festival ETA — Parangolé', tag: 'Eventos', desc: 'Peças de divulgação do festival.' },
-  { dir: 'jovem-pan', n: 5, name: 'Jovem Pan', tag: 'Social Media', desc: 'Social media e programação para a rádio.' },
-  { dir: 'reveillon-miami-2023', n: 4, name: 'Réveillon Miami 2023', tag: 'Eventos', desc: 'Comunicação do Réveillon Miami 2023.' },
+  { dir: 'jovem-pan', logo: 'jovem-pan', n: 5, name: 'Jovem Pan', tag: 'Social Media', desc: 'Social media e programação para a rádio.' },
+  { dir: 'reveillon-miami-2023', logo: 'reveillon-miami-2023', n: 4, name: 'Réveillon Miami 2023', tag: 'Eventos', desc: 'Comunicação do Réveillon Miami 2023.' },
   { dir: 'planeta-band', n: 4, name: 'Planeta Band', tag: 'Social Media', desc: 'Peças de social media.' },
-  { dir: 'yba-do-quintal', n: 5, name: 'Ybá do Quintal', tag: 'Social Media', desc: 'Peças de social media.' },
+  { dir: 'yba-do-quintal', logo: 'yba', n: 5, name: 'Ybá do Quintal', tag: 'Social Media', desc: 'Peças de social media.' },
   { dir: 'escola-tempo-de-crianca', n: 5, name: 'Escola Tempo de Criança', tag: 'Social Media', desc: 'Campanhas e social media para a escola.' },
-  { dir: 'ricardo-maia', n: 2, name: 'Ricardo Maia', tag: 'Marketing Político · Jul 2025', desc: 'Peças para o Deputado Federal Ricardo Maia.' },
-  { dir: 'jilson-cardoso', n: 3, name: 'Jilson Cardoso', tag: 'Marketing Político · Jul 2025', desc: 'Peças de social media.' },
-  { dir: 'prefeitura-canudos', n: 5, name: 'Prefeitura de Canudos', tag: 'Institucional · Jul 2025', desc: 'Comunicação institucional da Prefeitura de Canudos.' },
-  { dir: 'prefeitura-santana', n: 6, name: 'Prefeitura de Santana', tag: 'Institucional · Jul–Ago 2025', desc: 'Comunicação institucional da Prefeitura de Santana.' },
+  { dir: 'ricardo-maia', logo: 'ricardo-maia-deputado-federal', n: 2, name: 'Ricardo Maia', tag: 'Marketing Político · Jul 2025', desc: 'Peças para o Deputado Federal Ricardo Maia.' },
+  { dir: 'jilson-cardoso', logo: 'jilsoncardoso', n: 3, name: 'Jilson Cardoso', tag: 'Marketing Político · Jul 2025', desc: 'Peças de social media.' },
+  { dir: 'prefeitura-canudos', logo: 'prefeitura-canudos', n: 5, name: 'Prefeitura de Canudos', tag: 'Institucional · Jul 2025', desc: 'Comunicação institucional da Prefeitura de Canudos.' },
+  { dir: 'prefeitura-santana', logo: 'prefeitura-santana', n: 6, name: 'Prefeitura de Santana', tag: 'Institucional · Jul–Ago 2025', desc: 'Comunicação institucional da Prefeitura de Santana.' },
   { dir: 'produtos', n: 5, name: 'Produtos', tag: 'Produto', desc: 'Peças de divulgação de produtos.' },
   { dir: 'social-media-e-email-mkt', n: 2, name: 'Social Media & E-mail Mkt', tag: 'Social Media · E-mail', desc: 'Peças de social media e e-mail marketing.' },
   { dir: 'diversos', n: 2, name: 'Diversos', tag: 'Diversos', desc: 'Outros trabalhos.' }
 ];
 
 const LOGOS = [
-  ['Festival Eta Tochar 30', 'festival-eta-tochar-30'], ['GFM 90.1', 'gfm-90-1'], ['Ginga Entretenimento', 'ginga-entretenimento'],
+  ['Festival ETA — É o Tchan 30 Anos', 'festival-eta-tochar-30'], ['GFM 90.1', 'gfm-90-1'], ['Ginga Entretenimento', 'ginga-entretenimento'],
   ['Itaipava Arena Fonte Nova', 'itaipava-arena-fonte-nova'], ['Jilson Cardoso', 'jilsoncardoso'], ['Jovem Pan', 'jovem-pan'],
   ['Nitro Imob', 'nitro-imob'], ['Prefeitura Canudos', 'prefeitura-canudos'], ['Prefeitura Ribeira do Amparo', 'prefeitura-ribeira-do-amparo'],
   ['Prefeitura Santana', 'prefeitura-santana'], ['Rabit', 'rabit'], ['Réveillon Miami 2023', 'reveillon-miami-2023'],
@@ -72,6 +73,11 @@ const EDU = [
 ];
 // currículo em PDF (gerado por curriculo-ascii/build.py)
 const CV_PDF = 'assets/curriculo/Victor-Nascimento-Barbosa-Curriculo.pdf';
+// e-mail e telefone só existem em tempo de execução, nunca no HTML (anti-scraper, igual ao site anterior)
+const rev = s => s.split('').reverse().join('');
+const getEm = () => [rev('rotciv'), rev('otnemicsan'), rev('asobrab')].join('.') + String.fromCharCode(64) + rev('liamg') + rev('moc.');
+const getPh = () => rev('0044619991755');
+const fmtPh = ph => `(${ph.slice(2, 4)}) ${ph.slice(4, 9)}-${ph.slice(9)}`;
 
 /* ================= HELPERS ================= */
 
@@ -185,6 +191,14 @@ ICON.music = svg(shadow
   + '<ellipse cx="30" cy="38" rx="4.4" ry="3.5" fill="url(#gPlanet)" stroke="#2d2180" stroke-width="1.4"/><ellipse cx="41" cy="33" rx="4.4" ry="3.5" fill="url(#gPlanet)" stroke="#2d2180" stroke-width="1.4"/>'
   + '<path d="M34 20.5l11-3.5v4l-11 3.5z" fill="#2d2180"/>');
 
+ICON.mine = svg(shadow
+  + '<path d="M24 6v36M6 24h36M11.5 11.5l25 25M36.5 11.5l-25 25" stroke="#14121e" stroke-width="3.2" stroke-linecap="round"/>'
+  + '<circle cx="24" cy="24" r="12.5" fill="#2b2840" stroke="#000"/><circle cx="19.5" cy="19.5" r="3.6" fill="#fff" opacity=".9"/>');
+ICON.link = svg(shadow
+  + '<circle cx="22" cy="21" r="17" fill="url(#gPlanet)" stroke="#1d1838" stroke-opacity=".6"/>'
+  + '<path d="M5 21h34M22 4c-7.5 6-7.5 28 0 34M22 4c7.5 6 7.5 28 0 34M8 12.5h28M8 29.5h28" stroke="#fff" stroke-opacity=".55" stroke-width="1.4" fill="none"/>'
+  + '<rect x="27.5" y="28.5" width="15" height="15" fill="#fff" stroke="#000"/><path d="M31 40l7-7M33 33h5v5" stroke="#000" stroke-width="2" fill="none"/>');
+
 // vetor -> PNG pequeno: borda dura, pontilhado Bayer 4x4 e cores "web-safe" (6 níveis por canal)
 ICON.cv = svg(shadow
   + '<path d="M10.5 4.5h20l8 8v30h-28z" fill="url(#gPaper)" stroke="#7d6f50"/>'
@@ -202,14 +216,42 @@ async function ditherRaster(svgText, W, H, amp = 30) {
   const c = document.createElement('canvas'), g = c.getContext('2d');
   c.width = W; c.height = H;
   g.drawImage(im, 0, 0, W, H);
-  const img = g.getImageData(0, 0, W, H), a = img.data;
+  ditherArea(g, 0, 0, W, H, amp);
+  return c.toDataURL();
+}
+function ditherArea(g, x, y, W, H, amp) {
+  const img = g.getImageData(x, y, W, H), a = img.data;
   for (let i = 0; i < a.length; i += 4) {
     if (a[i + 3] < 120) { a[i + 3] = 0; continue; }
     const p = i / 4, t = (BAYER[((p / W | 0) & 3) * 4 + (p % W & 3)] / 16 - .47) * amp;
     a[i + 3] = 255;
     for (let k = 0; k < 3; k++) a[i + k] = clamp(Math.round((a[i + k] + t) / 51) * 51, 0, 255);
   }
-  g.putImageData(img, 0, 0);
+  g.putImageData(img, x, y);
+}
+// pasta com a logo da marca num adesivo branco na frente. A pasta é a mesma das outras (24px ampliada 2x);
+// a logo vai em 48px, na mesma paleta pontilhada, senão vira borrão.
+async function logoFolder(file) {
+  const load = async src => { const im = new Image(); im.src = src; await im.decode(); return im; };
+  const [base, lg] = await Promise.all([load(ICON_IMG['folder@24']), load(`assets/logos/${file}.webp`)]);
+  const t = document.createElement('canvas'), tg = t.getContext('2d'), w0 = t.width = lg.naturalWidth, h0 = t.height = lg.naturalHeight;
+  tg.drawImage(lg, 0, 0);
+  const a = tg.getImageData(0, 0, w0, h0).data;
+  let x0 = w0, y0 = h0, x1 = -1, y1 = -1; // recorta a margem transparente
+  for (let y = 0; y < h0; y++) for (let x = 0; x < w0; x++) if (a[(y * w0 + x) * 4 + 3] > 40) {
+    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+  }
+  if (x1 < 0) return ICON_IMG['folder@24'];
+  const c = document.createElement('canvas'), g = c.getContext('2d');
+  c.width = c.height = 48;
+  g.imageSmoothingEnabled = false;
+  g.drawImage(base, 0, 0, 48, 48);
+  const L = 5, T = 19, W = 38, H = 22, sw = x1 - x0 + 1, sh = y1 - y0 + 1, k = Math.min((W - 2) / sw, (H - 2) / sh);
+  g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(L + 1, T + 1, W, H);
+  g.fillStyle = '#fff'; g.fillRect(L, T, W, H);
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  g.drawImage(lg, x0, y0, sw, sh, L + (W - sw * k) / 2, T + (H - sh * k) / 2, sw * k, sh * k);
+  ditherArea(g, L, T, W, H, 24);
   return c.toDataURL();
 }
 const ICON_IMG = {};
@@ -217,8 +259,16 @@ await Promise.all(Object.keys(ICON).flatMap(n => [16, 24].map(async px => {
   const s = ICON[n].replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" `).replace('aria-hidden="true">', 'aria-hidden="true">' + ICON_DEFS);
   ICON_IMG[n + '@' + px] = await ditherRaster(s, px, px, px === 16 ? 18 : 30);
 })));
-const ico = (name, size = 16) =>
-  `<span class="ico${size}"><img src="${ICON_IMG[name + '@' + (size >= 48 ? 24 : 16)]}" alt="" draggable="false"></span>`;
+const ico = (name, size = 16) => {
+  const px = size >= 48 ? 24 : 16, k = name + '@' + px;
+  return `<span class="ico${size}"><img src="${ICON_IMG[k] || ICON_IMG['folder@' + px]}" data-k="${k}" alt="" draggable="false"></span>`;
+};
+// pastas com logo: geradas sem travar o boot; até ficarem prontas aparece a pasta comum, depois troca
+const pIcon = p => p.logo ? 'L-' + p.logo : 'folder';
+Promise.all([...new Set(PROJECTS.map(p => p.logo).filter(Boolean))].map(async f => {
+  ICON_IMG[`L-${f}@16`] = ICON_IMG['folder@16'];
+  try { ICON_IMG[`L-${f}@24`] = await logoFolder(f); } catch (e) { /* logo não carregou: fica a pasta comum */ }
+})).then(() => $$('img[data-k^="L-"]').forEach(i => { if (ICON_IMG[i.dataset.k]) i.src = ICON_IMG[i.dataset.k]; }));
 const GLYPH = {
   min: '<svg viewBox="0 0 10 10"><rect x="1" y="7" width="6" height="2" fill="currentColor"/></svg>',
   max: '<svg viewBox="0 0 10 10"><rect x="1" y="1" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="1" y="1" width="8" height="2" fill="currentColor"/></svg>',
@@ -357,7 +407,9 @@ const APPS = {
   curriculo: { label: 'Currículo.pdf', icon: 'cv', open: openCurriculo },
   musica: { label: 'Rádio', icon: 'music', open: openRadio },
   lixeira: { label: 'Lixeira', icon: 'trash', open: openLixeira },
-  welcome: { label: 'Bem-vindo', icon: 'computer', open: openWelcome }
+  welcome: { label: 'Bem-vindo', icon: 'computer', open: openWelcome },
+  minas: { label: 'Campo Minado', icon: 'mine', open: openMinas },
+  links: { label: 'Links Úteis', icon: 'link', open: openLinks }
 };
 // Rádio: player próprio (visualizador, faixa, artista, controles) que comanda o player oficial do Spotify
 // escondido, pela API de embed. As faixas vêm de radio-tracks.js (gerado por site-os-fonte/spotify_snapshot.py).
@@ -577,7 +629,7 @@ function openProjetos() {
         files.append(b);
       };
       add('folderLogo', 'Marcas Atendidas', openLogos);
-      PROJECTS.forEach(p => add('folder', p.name, () => openProject(p)));
+      PROJECTS.forEach(p => add(pIcon(p), p.name, () => openProject(p)));
     }
   });
 }
@@ -588,7 +640,7 @@ function thumbsHTML(list, cls = '') {
 }
 
 // janela de pasta: cabeçalho (título, tags, texto) + miniaturas que abrem no visualizador
-function folderWin(id, icon, name, tags, desc, list, cls) {
+function folderWin(id, icon, name, tags, desc, list, cls = '', pick = openViewer, up = openProjetos) {
   openWin(id, {
     title: `${ROOT}\\${name}`, icon, w: 740, h: 560,
     menu: ['Arquivo', 'Editar', 'Exibir', 'Favoritos', 'Ajuda'],
@@ -600,25 +652,37 @@ function folderWin(id, icon, name, tags, desc, list, cls) {
           <div class="proj-tags">${tags.map((t, i) => `<span class="proj-tag${i ? ' o' : ''}">${esc(t)}</span>`).join('')}</div>
           <p>${esc(desc)}</p></div></div>${thumbsHTML(list, cls)}</div></div>`;
       body.addEventListener('click', e => {
-        if (e.target.closest('[data-up]')) return openProjetos();
+        if (e.target.closest('[data-up]')) return up();
         const t = e.target.closest('.thumb');
-        if (t) openViewer(list, +t.dataset.i, name);
+        if (t) pick(list, +t.dataset.i, name);
       });
     }
   });
 }
 
+const pieces = p => Array.from({ length: p.n }, (_, i) => ({
+  src: `assets/projetos/${p.dir}/${pad(i + 1)}.webp`, file: `${pad(i + 1)}.webp`, alt: `${p.name} — peça ${i + 1}`
+}));
+
 function openProject(p) {
-  const list = Array.from({ length: p.n }, (_, i) => ({
-    src: `assets/projetos/${p.dir}/${pad(i + 1)}.webp`, file: `${pad(i + 1)}.webp`, alt: `${p.name} — peça ${i + 1}`
-  }));
-  folderWin('p-' + p.dir, 'folder', p.name, [p.tag, `${p.n} peças`], p.desc, list);
+  folderWin('p-' + p.dir, pIcon(p), p.name, [p.tag, `${p.n} peças`], p.desc, pieces(p));
 }
 
+// marca com peças no portfólio abre uma pasta com elas; sem peças, mostra a logo no visualizador
 function openLogos() {
-  const list = LOGOS.map(([name, f]) => ({ src: `assets/logos/${f}.webp`, file: name, alt: `Direção de arte para ${name} — Victor Nascimento Barbosa` }));
+  const list = LOGOS.map(([name, f]) => {
+    const ps = PROJECTS.filter(p => p.logo === f), n = ps.reduce((s, p) => s + p.n, 0);
+    return { src: `assets/logos/${f}.webp`, file: n ? `${name} · ${n} peças` : name, alt: `Direção de arte para ${name} — Victor Nascimento Barbosa`, name, f, ps };
+  }).sort((a, b) => !!b.ps.length - !!a.ps.length);
   folderWin('logos', 'folderLogo', 'Marcas Atendidas', ['Agências · Estúdios · Freelancer', `${list.length} marcas`],
-    'Um agregado de trabalhos realizados em agências, estúdios e como freelancer — marcas que confiaram no meu olhar para traduzir suas identidades em design.', list, 'logos');
+    'Um agregado de trabalhos realizados em agências, estúdios e como freelancer — marcas que confiaram no meu olhar para traduzir suas identidades em design. Clique numa marca para ver as peças.',
+    list, 'logos', (l, i) => l[i].ps.length ? openBrand(l[i]) : openViewer(l, i, 'Marcas Atendidas'));
+}
+
+function openBrand({ name, f, ps }) {
+  const list = ps.flatMap(p => pieces(p).map(it => ps.length > 1 ? { ...it, file: `${p.name} · ${it.file}` } : it));
+  folderWin('m-' + f, 'L-' + f, name, [...new Set(ps.map(p => p.tag))].concat(`${list.length} peças`),
+    ps.length > 1 ? `Projetos: ${ps.map(p => p.name).join(' · ')}.` : ps[0].desc, list, '', openViewer, openLogos);
 }
 
 function openViewer(list, i, title) {
@@ -797,10 +861,6 @@ function openExperiencia() {
 }
 
 function openContato() {
-  // e-mail e telefone só são montados no clique (anti-scraper, igual ao site anterior)
-  const rev = s => s.split('').reverse().join('');
-  const getEm = () => [rev('rotciv'), rev('otnemicsan'), rev('asobrab')].join('.') + String.fromCharCode(64) + rev('liamg') + rev('moc.');
-  const getPh = () => rev('0044619991755');
   openWin('contato', {
     title: 'Contato', icon: 'mail', w: 520, h: 500,
     build(body) {
@@ -822,9 +882,141 @@ function openContato() {
       wa.addEventListener('click', () => {
         const ph = getPh();
         wa.href = 'https://wa.me/' + ph;
-        $('small', wa).textContent = ph.slice(2, 4) + ' ' + ph.slice(4, 9) + '-' + ph.slice(9);
+        $('small', wa).textContent = fmtPh(ph);
       });
       $('#cta', body).addEventListener('click', () => window.open('https://wa.me/' + getPh(), '_blank', 'noopener'));
+    }
+  });
+}
+
+/* Campo Minado: 9x9 com 10 minas. O 1º clique nunca é mina; clique direito (ou toque longo / modo bandeira
+   no celular) marca; clicar num número com as bandeiras certas em volta abre os vizinhos. */
+function openMinas() {
+  openWin('minas', {
+    title: 'Campo Minado', icon: 'mine', w: 266, h: 380,
+    build(body) {
+      const N = 9, M = 10;
+      body.innerHTML = `<div class="mines"><div class="ms-head"><span class="ms-led" aria-label="Minas restantes"></span>
+        <button type="button" class="ms-face" aria-label="Novo jogo"></button><span class="ms-led" aria-label="Tempo"></span></div>
+        <div class="ms-grid" role="group" aria-label="Campo 9 por 9"></div>
+        <label class="ms-flag"><input type="checkbox"> Modo bandeira</label></div>`;
+      const grid = $('.ms-grid', body), face = $('.ms-face', body), [cnt, clk] = $$('.ms-led', body), flagMode = $('.ms-flag input', body);
+      let cells, mines, opened, flags, over, timer;
+      const nb = i => { const x = i % N, y = i / N | 0, r = [];
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const X = x + dx, Y = y + dy;
+          if ((dx || dy) && X >= 0 && Y >= 0 && X < N && Y < N) r.push(Y * N + X);
+        }
+        return r; };
+      const led = (e, v) => { e.textContent = String(clamp(v, 0, 999)).padStart(3, '0'); };
+      const has = (i, c) => cells[i].classList.contains(c);
+      const setFace = f => { face.textContent = f + '\uFE0E'; };
+      function reset() {
+        clearInterval(timer); mines = null; opened = 0; flags = 0; over = false;
+        setFace('☺'); led(cnt, M); led(clk, 0);
+        grid.innerHTML = Array.from({ length: N * N }, (_, i) => `<button type="button" class="ms-c" data-i="${i}" aria-label="Fechada"></button>`).join('');
+        cells = $$('.ms-c', grid);
+      }
+      function plant(safe) {
+        const ban = new Set([safe, ...nb(safe)]);
+        mines = new Set();
+        while (mines.size < M) { const i = Math.random() * N * N | 0; if (!ban.has(i)) mines.add(i); }
+        const t0 = Date.now();
+        timer = setInterval(() => { if (!body.isConnected) clearInterval(timer); else led(clk, (Date.now() - t0) / 1000 | 0); }, 1000);
+      }
+      function reveal(i) {
+        if (has(i, 'open') || has(i, 'flag')) return;
+        if (mines.has(i)) return lose(i);
+        const stack = [i];
+        while (stack.length) {
+          const k = stack.pop(), b = cells[k];
+          if (has(k, 'open') || has(k, 'flag')) continue;
+          const n = nb(k).filter(j => mines.has(j)).length;
+          b.classList.add('open'); opened++;
+          b.textContent = n || ''; b.dataset.n = n;
+          b.setAttribute('aria-label', n ? `${n} mina${n > 1 ? 's' : ''} em volta` : 'Vazia');
+          if (!n) stack.push(...nb(k));
+        }
+        if (opened === N * N - M) win();
+      }
+      function end(f) { over = true; clearInterval(timer); setFace(f); }
+      function lose(i) {
+        cells.forEach((c, j) => {
+          if (mines.has(j) && !has(j, 'flag')) { c.classList.add('mine'); c.setAttribute('aria-label', 'Mina'); }
+          if (!mines.has(j) && has(j, 'flag')) c.classList.add('wrong');
+        });
+        cells[i].classList.add('boom');
+        end('☹');
+      }
+      function win() { mines.forEach(j => cells[j].classList.add('flag')); led(cnt, 0); end('★'); }
+      function flag(i) {
+        if (has(i, 'open')) return;
+        const on = cells[i].classList.toggle('flag');
+        flags += on ? 1 : -1; led(cnt, M - flags);
+        cells[i].setAttribute('aria-label', on ? 'Bandeira' : 'Fechada');
+      }
+      grid.addEventListener('click', e => {
+        const c = e.target.closest('.ms-c');
+        if (!c || over) return;
+        const i = +c.dataset.i;
+        if (flagMode.checked && !has(i, 'open')) return flag(i);
+        if (!mines) plant(i);
+        if (has(i, 'open')) { // número com as bandeiras certas em volta: abre o resto dos vizinhos
+          const ns = nb(i);
+          if (+c.dataset.n && +c.dataset.n === ns.filter(j => has(j, 'flag')).length) ns.forEach(j => { if (!over) reveal(j); });
+          return;
+        }
+        reveal(i);
+      });
+      grid.addEventListener('contextmenu', e => {
+        const c = e.target.closest('.ms-c');
+        if (!c) return;
+        e.preventDefault(); e.stopPropagation();
+        if (!over) flag(+c.dataset.i);
+      });
+      grid.addEventListener('pointerdown', e => { if (!over && e.button === 0 && e.target.closest('.ms-c:not(.open)')) setFace('○'); });
+      grid.addEventListener('pointerup', () => { if (!over) setFace('☺'); });
+      grid.addEventListener('pointerleave', () => { if (!over) setFace('☺'); });
+      face.addEventListener('click', reset);
+      reset();
+    }
+  });
+}
+
+// Links Úteis: pastas por assunto; cada atalho abre o site numa aba nova
+const LINKS = [
+  ['Inspiração', [['Behance', 'https://www.behance.net/'], ['Dribbble', 'https://dribbble.com/'], ['Pinterest', 'https://www.pinterest.com/'],
+    ['Savee', 'https://savee.it/'], ['Awwwards', 'https://www.awwwards.com/'], ['Fonts In Use', 'https://fontsinuse.com/']]],
+  ['Fontes', [['Google Fonts', 'https://fonts.google.com/'], ['Fontshare', 'https://www.fontshare.com/'], ['Velvetyne', 'https://velvetyne.fr/'],
+    ['Collletttivo', 'https://www.collletttivo.it/']]],
+  ['Cores', [['Coolors', 'https://coolors.co/'], ['Adobe Color', 'https://color.adobe.com/'], ['Color Hunt', 'https://colorhunt.co/'],
+    ['Happy Hues', 'https://www.happyhues.co/']]],
+  ['Imagens e Mockups', [['Unsplash', 'https://unsplash.com/'], ['Pexels', 'https://www.pexels.com/'], ['Freepik', 'https://www.freepik.com/'],
+    ['Mockups Design', 'https://mockups-design.com/']]],
+  ['Ferramentas', [['Figma', 'https://www.figma.com/'], ['remove.bg', 'https://www.remove.bg/'], ['Squoosh', 'https://squoosh.app/'],
+    ['TinyPNG', 'https://tinypng.com/'], ['SVGOMG', 'https://jakearchibald.github.io/svgomg/']]],
+  ['Inteligência Artificial', [['Claude', 'https://claude.ai/'], ['ChatGPT', 'https://chatgpt.com/'], ['Google Flow', 'https://labs.google/fx/tools/flow'],
+    ['Magnific', 'https://magnific.ai/']]]
+];
+function openLinks() {
+  openWin('links', {
+    title: 'Links Úteis', icon: 'link', w: 600, h: 440,
+    menu: ['Arquivo', 'Editar', 'Exibir', 'Favoritos', 'Ajuda'],
+    build(body, w) {
+      const show = cat => {
+        body.innerHTML = `<div class="explorer">${toolbar(cat ? 'folder' : 'link', 'C:\\Victor\\Links Úteis' + (cat ? '\\' + cat[0] : ''), !!cat)}
+          <div class="well"><div class="infobar"><i>i</i>${cat ? 'Clique duas vezes num atalho para abrir o site numa aba nova.' : 'Os sites que eu mais uso no dia a dia de design, separados por assunto.'}</div>
+          <div class="files" role="list"></div></div></div>`;
+        const files = $('.files', body);
+        (cat ? cat[1] : LINKS).forEach(it => {
+          const b = el(`<button type="button" class="file" role="listitem"${cat ? ` title="${esc(it[1])}"` : ''}>${ico(cat ? 'link' : 'folder', 48)}<span>${esc(it[0])}</span></button>`);
+          fileLike(b, files, cat ? () => window.open(it[1], '_blank', 'noopener') : () => show(it));
+          files.append(b);
+        });
+        $('[data-up]', body).addEventListener('click', () => show(null));
+        if (w.task) setTitle(w, cat ? `${cat[0]} — Links Úteis` : 'Links Úteis'); // na 1ª montagem a janela ainda não tem botão na barra
+      };
+      show(null);
     }
   });
 }
@@ -965,6 +1157,39 @@ DESK.forEach(id => {
   iconsEl.append(b);
 });
 
+/* post-it de contato: widget fixo no canto da área de trabalho, arrastável pela barra */
+const note = el(`<aside class="postit" aria-label="Contato rápido">
+  <div class="pi-bar"><span>Contato</span><button type="button" class="pi-min" aria-label="Recolher post-it" aria-expanded="true">–</button></div>
+  <div class="pi-body"><b>Victor Nascimento</b><small>Diretor de Arte · Salvador, BA</small><ul>
+    <li><a class="pi-wa" target="_blank" rel="noopener"><i class="badge wa">WA</i><span></span></a></li>
+    <li><a class="pi-mail"><i class="badge em">@</i><span></span></a></li>
+    <li><a href="https://linkedin.com/in/bnvictor/" target="_blank" rel="noopener"><i class="badge li">in</i><span>in/bnvictor</span></a></li>
+    <li><a href="https://be.net/bnvictor" target="_blank" rel="noopener"><i class="badge be">Bē</i><span>be.net/bnvictor</span></a></li>
+    <li><a href="${CV_PDF}" download><i class="badge cv">CV</i><span>Baixar currículo</span></a></li>
+  </ul></div></aside>`);
+{
+  const ph = getPh(), em = getEm(), wa = $('.pi-wa', note), mail = $('.pi-mail', note);
+  wa.href = 'https://wa.me/' + ph; $('span', wa).textContent = fmtPh(ph);
+  mail.href = 'mailto:' + em; $('span', mail).innerHTML = esc(em).replace('@', '<wbr>@');
+  const min = $('.pi-min', note);
+  min.addEventListener('click', () => {
+    const m = note.classList.toggle('min');
+    min.textContent = m ? '+' : '–'; min.setAttribute('aria-expanded', !m);
+    min.setAttribute('aria-label', m ? 'Abrir post-it' : 'Recolher post-it');
+  });
+  $('.pi-bar', note).addEventListener('pointerdown', e => {
+    if (e.button !== 0 || e.target.closest('button')) return;
+    closeMenus();
+    const ox = note.offsetLeft, oy = note.offsetTop;
+    drag(e.currentTarget, e, (dx, dy) => {
+      note.dataset.placed = '1'; note.style.right = 'auto';
+      note.style.left = clamp(ox + dx, 0, desk.clientWidth - note.offsetWidth) + 'px';
+      note.style.top = clamp(oy + dy, 0, desk.clientHeight - note.offsetHeight) + 'px';
+    });
+  });
+  desk.insertBefore(note, $('#windows'));
+}
+
 function layoutIcons(force) {
   const icons = $$('.dicon'), H = desk.clientHeight, W = desk.clientWidth;
   const mobile = isMobile(), cellW = mobile ? 88 : 100, cellH = mobile ? 96 : 100;
@@ -980,6 +1205,10 @@ function layoutIcons(force) {
     b.style.left = (mobile ? 4 : 10) + col * cellW + 'px';
     b.style.top = 10 + row * cellH + 'px';
   });
+  if (note.dataset.placed) { // arrastado: só garante que continua na tela
+    note.style.left = clamp(note.offsetLeft, 0, W - note.offsetWidth) + 'px';
+    note.style.top = clamp(note.offsetTop, 0, H - note.offsetHeight) + 'px';
+  } else note.style.top = (mobile ? Math.max(...icons.map(b => b.offsetTop + b.offsetHeight)) + 14 : 12) + 'px'; // no celular, abaixo dos ícones
 }
 layoutIcons();
 
@@ -1010,15 +1239,17 @@ smList.innerHTML = Object.keys(SM_HINT).map(id =>
   `<li><button type="button" class="sm-item" role="menuitem" data-open="${id}">${ico(APPS[id].icon, 32)}<span><b>${esc(APPS[id].label)}</b><small>${SM_HINT[id]}</small></span></button></li>`).join('')
   + `<li class="sm-sep" role="separator"></li>
   <li class="has-sub"><button type="button" class="sm-item" role="menuitem" aria-haspopup="true" aria-expanded="false" id="sm-cat">${ico('folderGray', 32)}<span><b>Categorias</b></span><span class="arrow">▶</span></button>
-    <ul class="sm-sub" role="menu">${[1, 2, 3, 4, 5].map(n =>
+    <ul class="sm-sub" role="menu">${['minas', 'links'].map(id =>
+      `<li><button type="button" class="sm-item" role="menuitem" data-open="${id}">${ico(APPS[id].icon, 20)}<span>${esc(APPS[id].label)}</span></button></li>`).join('')}${[3, 4, 5].map(n =>
       `<li><button type="button" class="sm-item" role="menuitem" data-empty="${n}">${ico('folderGray', 20)}<span>(vazio)</span></button></li>`).join('')}</ul></li>
   <li class="sm-sep" role="separator"></li>
   <li><button type="button" class="sm-item" role="menuitem" id="sm-off">${ico('power', 32)}<span><b>Desligar...</b></span></button></li>`;
 
 const catLi = $('.has-sub', smList), catBtn = $('#sm-cat');
 const setCat = open => { catLi.classList.toggle('open', open); catBtn.setAttribute('aria-expanded', open); };
-catLi.addEventListener('mouseenter', () => setCat(true));
-catLi.addEventListener('mouseleave', () => setCat(false));
+// só mouse abre/fecha por passar por cima; no toque, o toque também dispara "entrou" e o clique logo fecharia
+catLi.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setCat(true); });
+catLi.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') setCat(false); });
 catBtn.addEventListener('click', () => setCat(!catLi.classList.contains('open')));
 
 function toggleStart(open = startMenu.hidden) {
@@ -1469,13 +1700,13 @@ function openTip(text) {
 const CARD_KINDS = [
   () => {
     const p = pick(PROJECTS);
-    return { title: p.name, icon: 'folder', line: pick(['Olha esse projeto!', 'Esse aqui ficou massa.', ...TOSS_LINES]),
+    return { title: p.name, icon: pIcon(p), line: pick(['Olha esse projeto!', 'Esse aqui ficou massa.', ...TOSS_LINES]),
       html: `<img class="c-thumb" src="assets/projetos/${p.dir}/01.webp" alt=""><b>${esc(p.name)}</b><small>${esc(p.tag)} · ${p.n} peças</small>`,
       open: () => openProject(p) };
   },
   () => {
     const p = pick(PROJECTS);
-    return { title: p.name, icon: 'folder', line: pick(TOSS_LINES),
+    return { title: p.name, icon: pIcon(p), line: pick(TOSS_LINES),
       html: `<img class="c-thumb" src="assets/projetos/${p.dir}/${pad(1 + (Math.random() * p.n | 0))}.webp" alt=""><b>${esc(p.name)}</b><small>Clica pra abrir a pasta</small>`,
       open: () => openProject(p) };
   },
