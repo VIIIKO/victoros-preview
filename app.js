@@ -22,10 +22,10 @@ const PROJECTS = [
   { dir: 'planeta-band', n: 4, name: 'Planeta Band', tag: 'Social Media', desc: 'Peças de social media.' },
   { dir: 'yba-do-quintal', logo: 'yba', n: 5, name: 'Ybá do Quintal', tag: 'Social Media', desc: 'Peças de social media.' },
   { dir: 'escola-tempo-de-crianca', n: 5, name: 'Escola Tempo de Criança', tag: 'Social Media', desc: 'Campanhas e social media para a escola.' },
-  { dir: 'ricardo-maia', logo: 'ricardo-maia-deputado-federal', n: 2, name: 'Ricardo Maia', tag: 'Marketing Político · Jul 2025', desc: 'Peças para o Deputado Federal Ricardo Maia.' },
-  { dir: 'jilson-cardoso', logo: 'jilsoncardoso', n: 3, name: 'Jilson Cardoso', tag: 'Marketing Político · Jul 2025', desc: 'Peças de social media.' },
-  { dir: 'prefeitura-canudos', logo: 'prefeitura-canudos', n: 5, name: 'Prefeitura de Canudos', tag: 'Institucional · Jul 2025', desc: 'Comunicação institucional da Prefeitura de Canudos.' },
-  { dir: 'prefeitura-santana', logo: 'prefeitura-santana', n: 6, name: 'Prefeitura de Santana', tag: 'Institucional · Jul–Ago 2025', desc: 'Comunicação institucional da Prefeitura de Santana.' },
+  { dir: 'ricardo-maia', logo: 'ricardo-maia-deputado-federal', n: 2, name: 'Ricardo Maia', tag: 'Marketing Político · Jul 2025', desc: 'Peças para o Deputado Federal Ricardo Maia, pela Bereguedê Publicidade.' },
+  { dir: 'jilson-cardoso', logo: 'jilsoncardoso', n: 3, name: 'Jilson Cardoso', tag: 'Marketing Político · Jul 2025', desc: 'Peças de social media para Jilson Cardoso, pela Bereguedê Publicidade.' },
+  { dir: 'prefeitura-canudos', logo: 'prefeitura-canudos', n: 5, name: 'Prefeitura de Canudos', tag: 'Institucional · Jul 2025', desc: 'Social media e comunicação institucional da Prefeitura de Canudos (BA), pela Bereguedê Publicidade.' },
+  { dir: 'prefeitura-santana', logo: 'prefeitura-santana', n: 6, name: 'Prefeitura de Santana', tag: 'Institucional · Jul–Ago 2025', desc: 'Social media da Prefeitura de Santana (BA), pela Bereguedê Publicidade: carrosséis, campanhas de datas, feed e stories.' },
   { dir: 'produtos', n: 5, name: 'Produtos', tag: 'Produto', desc: 'Peças de divulgação de produtos.' },
   { dir: 'social-media-e-email-mkt', n: 2, name: 'Social Media & E-mail Mkt', tag: 'Social Media · E-mail', desc: 'Peças de social media e e-mail marketing.' },
   { dir: 'diversos', n: 2, name: 'Diversos', tag: 'Diversos', desc: 'Outros trabalhos.' }
@@ -47,7 +47,7 @@ const SKILLS = [
   ['Social Media & Conteúdo', 'social', 'Feed, carrossel, stories e reels com calendário editorial. Em 2026: 286 peças em 4 meses para gestão pública e plano de 156 posts/ano para a indústria. Criativos para Meta Ads com UTM para medir leads.'],
   ['Sites & Design Digital', 'uxui', 'Sites e landing pages rápidos e responsivos, do wireframe ao ar. Exemplo: site levado de nota 39 para 92 no Lighthouse mobile, de 6,5 MB para 405 KB.'],
   ['Audiovisual & Edição de Vídeo', 'video', 'Roteiro e edição de vídeos para campanhas, reels e anúncios, inclusive reels feitos a partir de cenas 3D.'],
-  ['Design com IA & Automação', 'ia', 'Imagem, vídeo e 3D com IA, PSDs editáveis gerados em lote por script e sites e ferramentas criados com agentes de código (Claude Code, Codex, Antigravity), do conceito ao deploy.']
+  ['Design com IA & Desenvolvimento', 'ia', 'Imagem, vídeo e 3D com IA, e sites e ferramentas criados com agentes de código (Claude Code, Codex, Antigravity), do conceito ao deploy.']
 ];
 const TOOLS = [
   ['Design e UI', ['Adobe Photoshop', 'Adobe Illustrator', 'Adobe InDesign', 'Figma', 'Canva']],
@@ -76,7 +76,7 @@ const CV_PDF = 'assets/curriculo/Victor-Nascimento-Barbosa-Curriculo.pdf';
 // e-mail e telefone só existem em tempo de execução, nunca no HTML (anti-scraper, igual ao site anterior)
 const rev = s => s.split('').reverse().join('');
 const getEm = () => [rev('rotciv'), rev('otnemicsan'), rev('asobrab')].join('.') + String.fromCharCode(64) + rev('liamg') + rev('moc.');
-const getPh = () => rev('0044619991755');
+const getPh = () => rev('4400059991755');
 const fmtPh = ph => `(${ph.slice(2, 4)}) ${ph.slice(4, 9)}-${ph.slice(9)}`;
 
 /* ================= HELPERS ================= */
@@ -679,7 +679,7 @@ function folderWin(id, icon, name, tags, desc, list, cls = '', pick = openViewer
 }
 
 const pieces = p => Array.from({ length: p.n }, (_, i) => ({
-  src: `assets/projetos/${p.dir}/${pad(i + 1)}.webp`, file: `${pad(i + 1)}.webp`, alt: `${p.name} — peça ${i + 1}`
+  src: `assets/projetos/${p.dir}/${pad(i + 1)}.webp`, file: `${pad(i + 1)}.webp`, alt: `${p.tag.split(' · ')[0]} — peça ${i + 1} de ${p.n} para ${p.name}`
 }));
 
 function openProject(p) {
@@ -748,7 +748,7 @@ function openPaint(free = false) {
         </div>
         <div class="canvas-wrap"><div class="paper${free ? ' blank' : ''}">${free ? '' : `
           <div class="sheet">
-            <h1>Victor Nascimento Barbosa</h1>
+            <h2 class="h1">Victor Nascimento Barbosa</h2>
             <svg class="scrawl" viewBox="0 0 330 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10C60 3 120 14 180 7s110-3 144 2" stroke="#d3423a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
             <div class="sheet-row">
               <figure class="photo">
@@ -770,7 +770,7 @@ function openPaint(free = false) {
             </div>
             <p>Sou <span class="mk">Designer Gráfico e Diretor de Arte</span> com mais de 5 anos criando identidade visual, social media e campanhas para agências, prefeituras e marcas da Bahia. Cuido do projeto inteiro: conceito, direção de arte, produção e entrega, em saúde, varejo, indústria, gestão pública, eventos e instituições sociais.</p>
             <p>Minha formação em Design Gráfico (UNIFACS), somada à especialização em andamento em UX/UI (EBAC), me permite unir estética refinada a uma visão estratégica focada na experiência do usuário e em resultados práticos de negócios.</p>
-            <p>Em 2026 coloquei a <span class="mk">Inteligência Artificial</span> no centro do meu fluxo: 286 peças em 4 meses para duas contas de gestão pública, um plano de 156 posts com PSDs gerados por script, sites rápidos e um jogo 3D em produção, tudo dirigido por mim com Claude Code, Codex, Antigravity e Google Flow. A IA acelera; a direção de arte e o critério continuam meus.</p>
+            <p>Em 2026 foram <span class="mk">286 peças em 4 meses</span> para duas contas de gestão pública e um plano de 156 posts por ano para a indústria. Também crio sites rápidos e estou produzindo um jogo 3D, usando Claude Code, Codex e Antigravity no desenvolvimento.</p>
           </div>`}
           <canvas aria-label="Área de desenho"></canvas>
         </div></div>
@@ -906,7 +906,7 @@ function openExperiencia() {
       body.innerHTML = `<div class="pad">
         <div class="h-sec">Experiência</div>${table(JOBS, 'Cargo', 'Empresa')}
         <div class="note"><b>★ Clientes e marcas de destaque:</b> Fortline Nordeste, Prefeituras de Santana, Cansanção e Canudos, Instituto ACM (Rede Bahia/Globo), Veracel, Somar Plaza, Arena Fonte Nova, Jovem Pan, Clínica AFAC, La’pomme, entre outros.</div>
-        <div class="note"><b>◆ Projetos com IA (2026):</b> VAULTMATCH, jogo 3D de combate veicular com 26 veículos, 24 personagens e 6 mapas (direção de arte e produção com IA); este site; ferramentas que geram PSDs editáveis em lote.</div>
+        <div class="note"><b>◆ Projetos de tecnologia (2026):</b> VAULTMATCH, jogo 3D de combate veicular com 26 veículos, 24 personagens e 6 mapas (direção de arte e produção com IA); este site.</div>
         <div class="h-sec">Formação</div>${table(EDU, 'Curso', 'Instituição')}
       </div>`;
     }
@@ -921,22 +921,11 @@ function openContato() {
         <div class="pad"><div class="links">
           <a class="link-row" href="https://be.net/bnvictor" target="_blank" rel="noopener"><span class="badge be">Bē</span><span>Behance<small>be.net/bnvictor</small></span><span>↗</span></a>
           <a class="link-row" href="https://linkedin.com/in/bnvictor/" target="_blank" rel="noopener"><span class="badge li">in</span><span>LinkedIn<small>linkedin.com/in/bnvictor</small></span><span>↗</span></a>
-          <a class="link-row" id="link-wa" href="#" target="_blank" rel="noopener"><span class="badge wa">WA</span><span>WhatsApp<small>clique para ver</small></span><span>↗</span></a>
-          <a class="link-row" id="link-mail" href="#"><span class="badge em">@</span><span>E-mail<small>clique para ver</small></span><span>↗</span></a>
+          <a class="link-row" href="https://wa.me/${getPh()}" target="_blank" rel="noopener"><span class="badge wa">WA</span><span>WhatsApp<small>${fmtPh(getPh())}</small></span><span>↗</span></a>
+          <a class="link-row" href="mailto:${getEm()}"><span class="badge em">@</span><span>E-mail<small>${getEm()}</small></span><span>↗</span></a>
           <a class="link-row" href="${CV_PDF}" download><span class="badge cv">CV</span><span>Currículo em PDF<small>baixar · 2 páginas</small></span><span>↓</span></a>
         </div>
         <div style="margin-top:18px;text-align:center"><button type="button" class="btn orange" id="cta">Fale comigo no WhatsApp →</button></div></div>`;
-      const mail = $('#link-mail', body), wa = $('#link-wa', body);
-      mail.addEventListener('click', () => {
-        const em = getEm();
-        mail.href = 'mailto:' + em;
-        $('small', mail).textContent = em;
-      });
-      wa.addEventListener('click', () => {
-        const ph = getPh();
-        wa.href = 'https://wa.me/' + ph;
-        $('small', wa).textContent = fmtPh(ph);
-      });
       $('#cta', body).addEventListener('click', () => window.open('https://wa.me/' + getPh(), '_blank', 'noopener'));
     }
   });
@@ -1747,7 +1736,7 @@ function openWelcome() {
             </div>
           </div>
         </div>
-        <div class="actions"><span class="copy">© ${new Date().getFullYear()} Victor Nascimento Barbosa</span>
+        <div class="actions"><span class="copy">© ${new Date().getFullYear()} Victor Nascimento Barbosa · <a href="simples.html">Ver versão simples</a></span>
           <button type="button" class="btn orange" data-open="projetos">Ver projetos</button><button type="button" class="btn teal" data-open="sobre">Sobre mim</button><a class="btn" href="${CV_PDF}" download>Baixar currículo</a><button type="button" class="btn" data-x>Fechar</button></div>
       </div>`;
       $('[data-x]', body).addEventListener('click', () => closeWin(w));
@@ -1808,7 +1797,7 @@ function openWelcome() {
       (async () => {
         await decode(role, 'Diretor de Arte', 600);
         await decode(p1, 'Bem-vindo(a) ao Portfólio Online de Victor Nascimento Barbosa, Diretor de Arte e Designer Gráfico em Salvador, BA.', 900);
-        await decode(p2, 'Mais de 5 anos em identidade visual, social media e campanhas para agências, prefeituras e marcas. Em 2026: 286 peças em 4 meses para gestão pública, sites otimizados e um jogo 3D feito com IA. Aberto a vagas e freelas — híbrido ou remoto.', 900);
+        await decode(p2, 'Mais de 5 anos em identidade visual, social media e campanhas para agências, prefeituras e marcas. Em 2026: 286 peças em 4 meses para gestão pública, sites otimizados e um jogo 3D em produção. Aberto a vagas e freelas — híbrido ou remoto.', 900);
         await decode(help, `${touch ? 'Toque nos ícones pra abrir.' : 'Clique nos ícones pra abrir e arraste as janelas pela barra de título.'} O menu Iniciar fica no canto de baixo.`, 700);
         const ROLES = ['Diretor de Arte', 'Designer Gráfico', 'Social Media', 'Branding & Identidade Visual', 'Design com IA', 'Sites & Campanhas Digitais'];
         for (let k = 1; alive() && !reduceMotion(); k++) {
@@ -2226,12 +2215,6 @@ console.assert(CARD_KINDS.every(f => f().open), 'mascote');
 Object.values(APPS).forEach(a => console.assert(ICON_IMG[a.icon + '@24'] && typeof a.open === 'function', 'app inválido', a));
 
 await runBoot();
-// player já aberto (pausado), por baixo da janela de boas-vindas
-const rw = openRadio();
-if (rw && !isMobile()) {
-  rw.node.style.left = Math.max(8, desk.clientWidth - rw.node.offsetWidth - 170) + 'px';
-  rw.node.style.top = Math.max(8, desk.clientHeight - rw.node.offsetHeight - 24) + 'px';
-}
 openWelcome();
 setTimeout(() => buddy.show('Oi! Eu sou o Pastinha, o assistente do Portfólio Online. De vez em quando eu jogo umas coisas na tela, é só clicar nelas!'), 2500);
 })();
