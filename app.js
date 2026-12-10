@@ -129,6 +129,12 @@ const folder = (back, front, extra = '') => svg(shadow
   + '<path d="M6 23.5q18-3.5 37-1.5" stroke="url(#gGloss)" stroke-width="3" fill="none" stroke-linecap="round"/>' + extra);
 
 const ICON = {
+  videoBroken: svg(shadow
+    + '<path d="M9 4h20l11 11v29H9z" fill="#fff" stroke="#000000aa"/><path d="M29 4v11h11z" fill="#c9c9d6" stroke="#000000aa"/>'
+    + '<rect x="12" y="19" width="25" height="19" fill="#1d1838"/><path d="M14 21v2m0 3v2m0 3v2m0 3v1M35 21v2m0 3v2m0 3v2m0 3v1" stroke="#fff" stroke-width="2"/>'
+    + '<path d="M20 23l11 6-11 7z" fill="#3fd0c4"/>'
+    + '<path d="M27 3l-5 13 6 6-8 10 4 5-5 9" fill="none" stroke="#fff" stroke-width="5"/><path d="M27 3l-5 13 6 6-8 10 4 5-5 9" fill="none" stroke="#000" stroke-width="1.4"/>'
+    + '<circle cx="36" cy="37" r="8" fill="#d8262c" stroke="#fff" stroke-width="1.5"/><path d="M32.5 33.5l7 7m0-7l-7 7" stroke="#fff" stroke-width="2.6"/>'),
   folder: folder('gFolderBack', 'gFolderFront'),
   folderLogo: folder('gFolderOBack', 'gFolderOFront', '<circle cx="24" cy="30" r="5.5" fill="#fff" fill-opacity=".9" stroke="#a44c14" stroke-width="1.2"/><path d="M24 26.6l1 2.2 2.4.3-1.8 1.6.5 2.4-2.1-1.2-2.1 1.2.5-2.4-1.8-1.6 2.4-.3z" fill="#e0702c"/>'),
   folderGray: folder('gFolderGBack', 'gFolderGFront'),
@@ -435,7 +441,8 @@ const APPS = {
   links: { label: 'Links Úteis', icon: 'link', open: openLinks },
   paint: { label: 'Paint', icon: 'paint', open: () => openPaint(true) },
   paciencia: { label: 'Paciência', icon: 'cards', open: openPaciencia },
-  atlas: { label: 'Atlas de Estilos', icon: 'atlas', open: openAtlas }
+  atlas: { label: 'Atlas de Estilos', icon: 'atlas', open: openAtlas },
+  vaultmatch: { label: 'vaultmatch.rmvb', icon: 'videoBroken', open: openVaultmatch }
 };
 // Rádio: player próprio (visualizador, faixa, artista, controles) que comanda o player oficial do Spotify
 // escondido, pela API de embed. As faixas vêm de radio-tracks.js (gerado por site-os-fonte/spotify_snapshot.py).
@@ -621,6 +628,21 @@ function openPlaylist() {
   });
 }
 const openApp = id => APPS[id] && APPS[id].open();
+
+// trailer do jogo: celular recebe o corte em pé, computador o deitado
+function openVaultmatch() {
+  const mobile = isMobile();
+  openWin('vaultmatch', {
+    title: 'vaultmatch.rmvb', icon: 'videoBroken', w: 860, h: 520,
+    build(body) {
+      body.innerHTML = `<video src="assets/video/vaultmatch-${mobile ? 'mobile' : 'desktop'}.mp4" controls autoplay playsinline aria-label="Trailer do jogo Vaultmatch" style="display:block;width:100%;height:100%;object-fit:contain;background:#000"></video>`;
+      $('video', body).addEventListener('play', () => { // não toca por cima da rádio
+        pausePlaylistWin();
+        if (radio.want) { radio.want = false; if (radio.ctrl) radio.ctrl.pause(); }
+      });
+    }
+  });
+}
 
 // um clique (ou toque, ou Enter) abre; a seleção fica marcada pra mostrar o que foi aberto
 function fileLike(btn, group, open) {
@@ -1436,7 +1458,8 @@ document.addEventListener('click', e => {
 
 /* ================= ÍCONES DO DESKTOP ================= */
 
-const DESK = ['projetos', 'sobre', 'competencias', 'experiencia', 'contato', 'curriculo', 'musica', 'lixeira'];
+const DESK = ['projetos', 'sobre', 'competencias', 'experiencia', 'contato', 'curriculo', 'musica', 'lixeira', 'vaultmatch'];
+const vmSpot = Math.random(); // o vaultmatch.rmvb cai num lugar sorteado a cada visita
 const iconsEl = $('#icons');
 DESK.forEach(id => {
   const a = APPS[id];
@@ -1500,13 +1523,24 @@ function layoutIcons(force) {
   const icons = $$('.dicon'), H = desk.clientHeight, W = desk.clientWidth;
   const mobile = isMobile(), cellW = mobile ? 88 : 100, cellH = mobile ? 96 : 100;
   const perCol = Math.max(1, Math.floor((H - 12) / cellH)), perRow = Math.max(1, Math.floor((W - 8) / cellW));
-  icons.forEach((b, i) => {
+  const vm = icons.find(b => b.dataset.id === 'vaultmatch'), grid = icons.filter(b => b !== vm);
+  // no celular entra no meio da grade (o post-it fica abaixo de tudo)
+  if (mobile) grid.splice(vmSpot * (grid.length + 1) | 0, 0, vm);
+  else if (!vm.dataset.placed || force) { // no computador, uma casa livre fora das colunas dos outros e do post-it
+    delete vm.dataset.placed;
+    const first = Math.ceil(grid.length / perCol), cols = Math.max(1, Math.floor((W - 270) / cellW) - first);
+    const col = first + (vmSpot * cols | 0), row = (vmSpot * 997 % 1) * perCol | 0;
+    vm.style.left = Math.min(10 + col * cellW, W - cellW) + 'px';
+    vm.style.top = 10 + row * cellH + 'px';
+  }
+  (mobile ? grid : icons).forEach((b, i) => {
     if (b.dataset.placed && !force) { // ícone arrastado: só garante que continua na tela
       b.style.left = clamp(b.offsetLeft, 0, W - b.offsetWidth) + 'px';
       b.style.top = clamp(b.offsetTop, 0, H - b.offsetHeight) + 'px';
       return;
     }
     delete b.dataset.placed;
+    if (!mobile && b === vm) return;
     const col = mobile ? i % perRow : Math.floor(i / perCol), row = mobile ? Math.floor(i / perRow) : i % perCol;
     b.style.left = (mobile ? 4 : 10) + col * cellW + 'px';
     b.style.top = 10 + row * cellH + 'px';
