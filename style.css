@@ -86,7 +86,7 @@ img { -webkit-user-drag: none; }
 .sol-win { position: absolute; left: 50%; top: 40%; translate: -50% -50%; display: grid; gap: 8px; justify-items: center; padding: 18px 26px;
   background: var(--face); box-shadow: var(--raised), 4px 6px 0 rgba(0,0,0,.35); font-size: 13px; }
 .sol-win b { font-size: 18px; color: var(--purple); }
-.sol-new { min-width: 0; width: 100%; height: auto; min-height: 24px; padding: 2px 4px; font-size: 11px; line-height: 1.15; white-space: normal; }
+.btn.sol-new { min-width: 0; width: 100%; height: auto; min-height: 24px; padding: 2px 4px; font-size: 11px; line-height: 1.15; white-space: normal; }
 
 /* Atlas de Estilos */
 .atlas { display: flex; flex-direction: column; height: 100%; }
