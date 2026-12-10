@@ -199,6 +199,22 @@ ICON.link = svg(shadow
   + '<path d="M5 21h34M22 4c-7.5 6-7.5 28 0 34M22 4c7.5 6 7.5 28 0 34M8 12.5h28M8 29.5h28" stroke="#fff" stroke-opacity=".55" stroke-width="1.4" fill="none"/>'
   + '<rect x="27.5" y="28.5" width="15" height="15" fill="#fff" stroke="#000"/><path d="M31 40l7-7M33 33h5v5" stroke="#000" stroke-width="2" fill="none"/>');
 
+ICON.bucket = svg('<path d="M9 22l14-14 16 16-14 14z" fill="url(#gMetal)" stroke="#2b2840" stroke-width="1.6" stroke-linejoin="round"/>'
+  + '<path d="M9 22l16 16" stroke="#2b2840" stroke-width="1.6"/><path d="M23 8c-6-4-11 0-8 6" stroke="#2b2840" stroke-width="2" fill="none"/>'
+  + '<path d="M39 24c3 5 6 9 6 12a3.5 3.5 0 0 1-7 0c0-3 1-7 1-12z" fill="#2f7fd0" stroke="#14306a"/>');
+ICON.cards = svg(shadow
+  + '<rect x="6" y="9" width="22" height="31" rx="2.5" fill="#5a48b0" stroke="#1d1838" transform="rotate(-12 17 24)"/>'
+  + '<rect x="9" y="12" width="16" height="25" rx="1" fill="none" stroke="#a9a3c6" stroke-dasharray="2 2" transform="rotate(-12 17 24)"/>'
+  + '<rect x="19" y="7" width="23" height="32" rx="2.5" fill="#fffdf6" stroke="#1d1838" transform="rotate(8 30 23)"/>'
+  + '<path d="M30.5 15c-3 4-7 6-4.5 9.5 1.6 2 3.6.6 4.5-.8.9 1.4 2.9 2.8 4.5.8 2.5-3.5-1.5-5.5-4.5-9.5z" fill="#d3423a" transform="rotate(8 30 23)"/>'
+  + '<path d="M28.5 29h4l-2-5z" fill="#d3423a" transform="rotate(8 30 23)"/>');
+ICON.atlas = svg(shadow
+  + '<path d="M7 8h15a4 4 0 0 1 4 4v29a3 3 0 0 0-3-3H7z" fill="#ef8a3c" stroke="#7a3a10"/>'
+  + '<path d="M41 8H28a4 4 0 0 0-4 4v29a3 3 0 0 1 3-3h14z" fill="#47b3a3" stroke="#1f5d55"/>'
+  + '<rect x="10" y="12" width="11" height="8" fill="#fff07a"/><rect x="10" y="22" width="11" height="8" fill="#f29ab4"/>'
+  + '<rect x="28" y="12" width="10" height="8" fill="#5a48b0"/><rect x="28" y="22" width="10" height="8" fill="#fffdf6"/>'
+  + '<path d="M10 33h10M28 33h10" stroke="#1d1838" stroke-width="1.6"/>');
+
 // vetor -> PNG pequeno: borda dura, pontilhado Bayer 4x4 e cores "web-safe" (6 níveis por canal)
 ICON.cv = svg(shadow
   + '<path d="M10.5 4.5h20l8 8v30h-28z" fill="url(#gPaper)" stroke="#7d6f50"/>'
@@ -409,7 +425,10 @@ const APPS = {
   lixeira: { label: 'Lixeira', icon: 'trash', open: openLixeira },
   welcome: { label: 'Bem-vindo', icon: 'computer', open: openWelcome },
   minas: { label: 'Campo Minado', icon: 'mine', open: openMinas },
-  links: { label: 'Links Úteis', icon: 'link', open: openLinks }
+  links: { label: 'Links Úteis', icon: 'link', open: openLinks },
+  paint: { label: 'Paint', icon: 'paint', open: () => openPaint(true) },
+  paciencia: { label: 'Paciência', icon: 'cards', open: openPaciencia },
+  atlas: { label: 'Atlas de Estilos', icon: 'atlas', open: openAtlas }
 };
 // Rádio: player próprio (visualizador, faixa, artista, controles) que comanda o player oficial do Spotify
 // escondido, pela API de embed. As faixas vêm de radio-tracks.js (gerado por site-os-fonte/spotify_snapshot.py).
@@ -596,14 +615,13 @@ function openPlaylist() {
 }
 const openApp = id => APPS[id] && APPS[id].open();
 
-// clique simples seleciona, duplo abre; no toque (ou Enter) abre direto
+// um clique (ou toque, ou Enter) abre; a seleção fica marcada pra mostrar o que foi aberto
 function fileLike(btn, group, open) {
-  btn.addEventListener('click', e => {
+  btn.addEventListener('click', () => {
     $$('.sel', group).forEach(x => x.classList.remove('sel'));
     btn.classList.add('sel');
-    if (e.detail === 0 || (e.pointerType && e.pointerType !== 'mouse')) open();
+    open();
   });
-  btn.addEventListener('dblclick', open);
 }
 
 const ROOT = 'C:\\Victor\\Projetos';
@@ -711,21 +729,24 @@ function openViewer(list, i, title) {
   w.node.focus({ preventScroll: true });
 }
 
-function openPaint() {
+// free = Paint em branco (menu Categorias): sem a folha do "Sobre mim", com balde de tinta e Salvar
+function openPaint(free = false) {
   const coarse = matchMedia('(pointer: coarse)').matches;
-  openWin('sobre', {
-    title: 'sobre-mim.bmp - Paint', icon: 'paint', w: 860, h: 620,
+  openWin(free ? 'paint' : 'sobre', {
+    title: free ? 'sem título - Paint' : 'sobre-mim.bmp - Paint', icon: 'paint', w: free ? 760 : 860, h: free ? 560 : 620,
     menu: ['Arquivo', 'Editar', 'Exibir', 'Imagem', 'Cores', 'Ajuda'],
     build(body, w) {
-      const tools = [['hand', 'Mover / rolar'], ['pencil', 'Lápis'], ['brush', 'Pincel'], ['spray', 'Spray'], ['eraser', 'Borracha']];
+      const tools = [['hand', 'Mover / rolar'], ['pencil', 'Lápis'], ['brush', 'Pincel'], ['spray', 'Spray'], ['eraser', 'Borracha'], ['bucket', 'Balde de tinta']]
+        .filter(([t]) => free ? t !== 'hand' : t !== 'bucket');
       const colors = ['#1a1433', '#6d6596', '#d3423a', '#ef8a3c', '#f6c945', '#6fbf4a', '#3d8f84', '#2f7fd0',
         '#fffdf6', '#a9a3c6', '#f29ab4', '#c8601f', '#fff07a', '#b6e3a0', '#6cc4b4', '#5a48b0'];
       body.innerHTML = `<div class="paint">
         <div class="tools" role="toolbar" aria-label="Ferramentas">
           ${tools.map(([t, l]) => `<button type="button" data-t="${t}" title="${l}" aria-label="${l}">${ico(t)}</button>`).join('')}
           <button type="button" class="wide" data-clear title="Limpar desenho">LIMPAR</button>
+          ${free ? '<button type="button" class="wide" data-save title="Salvar desenho em PNG">SALVAR</button>' : ''}
         </div>
-        <div class="canvas-wrap"><div class="paper">
+        <div class="canvas-wrap"><div class="paper${free ? ' blank' : ''}">${free ? '' : `
           <div class="sheet">
             <h1>Victor Nascimento Barbosa</h1>
             <svg class="scrawl" viewBox="0 0 330 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10C60 3 120 14 180 7s110-3 144 2" stroke="#d3423a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
@@ -750,7 +771,7 @@ function openPaint() {
             <p>Sou <span class="mk">Designer Gráfico e Diretor de Arte</span> com mais de 5 anos criando identidade visual, social media e campanhas para agências, prefeituras e marcas da Bahia. Cuido do projeto inteiro: conceito, direção de arte, produção e entrega, em saúde, varejo, indústria, gestão pública, eventos e instituições sociais.</p>
             <p>Minha formação em Design Gráfico (UNIFACS), somada à especialização em andamento em UX/UI (EBAC), me permite unir estética refinada a uma visão estratégica focada na experiência do usuário e em resultados práticos de negócios.</p>
             <p>Em 2026 coloquei a <span class="mk">Inteligência Artificial</span> no centro do meu fluxo: 286 peças em 4 meses para duas contas de gestão pública, um plano de 156 posts com PSDs gerados por script, sites rápidos e um jogo 3D em produção, tudo dirigido por mim com Claude Code, Codex, Antigravity e Google Flow. A IA acelera; a direção de arte e o critério continuam meus.</p>
-          </div>
+          </div>`}
           <canvas aria-label="Área de desenho"></canvas>
         </div></div>
         <div class="palette">
@@ -761,7 +782,7 @@ function openPaint() {
 
       const paper = $('.paper', body), cv = $('canvas', paper), ctx = cv.getContext('2d');
       const pos = $('.paint-pos', body), cur = $('.cur-color i', body);
-      let tool = coarse ? 'hand' : 'pencil', color = '#d3423a', down = false, last = null;
+      let tool = coarse && !free ? 'hand' : 'pencil', color = free ? '#1a1433' : '#d3423a', down = false, last = null;
       const setTool = t => {
         tool = t;
         $$('[data-t]', body).forEach(b => b.classList.toggle('on', b.dataset.t === t));
@@ -771,7 +792,9 @@ function openPaint() {
       setTool(tool); setColor(color);
       $('.tools', body).addEventListener('click', e => {
         const b = e.target.closest('button'); if (!b) return;
-        if ('clear' in b.dataset) ctx.clearRect(0, 0, cv.width, cv.height); else setTool(b.dataset.t);
+        if ('clear' in b.dataset) ctx.clearRect(0, 0, cv.width, cv.height);
+        else if ('save' in b.dataset) save();
+        else setTool(b.dataset.t);
       });
       $('.swatches', body).addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) setColor(b.dataset.c); });
 
@@ -803,8 +826,38 @@ function openPaint() {
         ctx.lineJoin = 'round';
         ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
       };
+      // salva com fundo branco (o canvas é transparente por cima do papel)
+      const save = () => {
+        const out = document.createElement('canvas'), g = out.getContext('2d');
+        out.width = cv.width; out.height = cv.height;
+        g.fillStyle = '#fff'; g.fillRect(0, 0, out.width, out.height); g.drawImage(cv, 0, 0);
+        out.toBlob(b => {
+          const a = el(`<a download="desenho-paint.png" href="${URL.createObjectURL(b)}"></a>`);
+          document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        });
+      };
+      // balde: pinta a área da mesma cor (exata, sem tolerância, como o Paint antigo)
+      const fill = (x, y) => {
+        const W = cv.width, H = cv.height, img = ctx.getImageData(0, 0, W, H), d = new Uint32Array(img.data.buffer);
+        const n = parseInt(color.slice(1), 16), c = (255 << 24 | (n & 255) << 16 | (n >> 8 & 255) << 8 | n >> 16) >>> 0;
+        const s0 = (y | 0) * W + (x | 0), t = d[s0];
+        if (t === c) return;
+        const st = [s0];
+        while (st.length) {
+          const i = st.pop();
+          if (d[i] !== t) continue;
+          d[i] = c;
+          const px = i % W;
+          if (px > 0) st.push(i - 1);
+          if (px < W - 1) st.push(i + 1);
+          if (i >= W) st.push(i - W);
+          if (i < W * (H - 1)) st.push(i + W);
+        }
+        ctx.putImageData(img, 0, 0);
+      };
       cv.addEventListener('pointerdown', e => {
         if (e.button !== 0) return;
+        if (tool === 'bucket') return fill(e.offsetX, e.offsetY);
         down = true; cv.setPointerCapture(e.pointerId);
         last = [e.offsetX, e.offsetY]; stroke(last, last);
       });
@@ -816,10 +869,10 @@ function openPaint() {
       const stop = () => { down = false; };
       cv.addEventListener('pointerup', stop);
       cv.addEventListener('pointercancel', stop);
-      cv.addEventListener('pointerleave', () => { pos.textContent = '—'; photo.classList.remove('hot'); });
+      cv.addEventListener('pointerleave', () => { pos.textContent = '—'; if (photo) photo.classList.remove('hot'); });
       // o canvas cobre a foto, então o :hover dela nunca dispara: revela a versão colorida pela posição do mouse
       const photo = $('.photo', body);
-      cv.addEventListener('pointermove', e => {
+      if (photo) cv.addEventListener('pointermove', e => {
         const r = photo.getBoundingClientRect();
         photo.classList.toggle('hot', e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom);
       });
@@ -1005,7 +1058,7 @@ function openLinks() {
     build(body, w) {
       const show = cat => {
         body.innerHTML = `<div class="explorer">${toolbar(cat ? 'folder' : 'link', 'C:\\Victor\\Links Úteis' + (cat ? '\\' + cat[0] : ''), !!cat)}
-          <div class="well"><div class="infobar"><i>i</i>${cat ? 'Clique duas vezes num atalho para abrir o site numa aba nova.' : 'Os sites que eu mais uso no dia a dia de design, separados por assunto.'}</div>
+          <div class="well"><div class="infobar"><i>i</i>${cat ? 'Clique num atalho para abrir o site numa aba nova.' : 'Os sites que eu mais uso no dia a dia de design, separados por assunto.'}</div>
           <div class="files" role="list"></div></div></div>`;
         const files = $('.files', body);
         (cat ? cat[1] : LINKS).forEach(it => {
@@ -1017,6 +1070,204 @@ function openLinks() {
         if (w.task) setTitle(w, cat ? `${cat[0]} — Links Úteis` : 'Links Úteis'); // na 1ª montagem a janela ainda não tem botão na barra
       };
       show(null);
+    }
+  });
+}
+
+/* Paciência (Klondike, vira 1). Sem arrastar: tocar numa carta manda ela (e as de baixo) pro melhor lugar
+   possível, primeiro a fundação, depois uma coluna; funciona igual no mouse e no dedo. */
+function openPaciencia() {
+  openWin('paciencia', {
+    title: 'Paciência', icon: 'cards', w: 640, h: 560, status: '',
+    build(body, w) {
+      const SU = ['♠', '♥', '♦', '♣'], SN = ['espadas', 'copas', 'ouros', 'paus'], RK = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+      const red = s => s === 1 || s === 2;
+      let stock, waste, found, tab, moves;
+      body.innerHTML = '<div class="sol"></div>';
+      const root = $('.sol', body), status = $('.win-status span', w.node);
+      function deal() {
+        const deck = [];
+        for (let s = 0; s < 4; s++) for (let r = 1; r <= 13; r++) deck.push({ s, r, up: false });
+        for (let i = deck.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [deck[i], deck[j]] = [deck[j], deck[i]]; }
+        tab = Array.from({ length: 7 }, (_, i) => deck.splice(0, i + 1));
+        tab.forEach(c => { c[c.length - 1].up = true; });
+        stock = deck; waste = []; found = [[], [], [], []]; moves = 0;
+        render();
+      }
+      const card = (c, where, i, extra = '') => c.up
+        ? `<button type="button" class="sc${red(c.s) ? ' red' : ''}" data-w="${where}" data-i="${i}" ${extra} aria-label="${RK[c.r]} de ${SN[c.s]}"><b>${RK[c.r]}</b><i>${SU[c.s]}</i><em>${SU[c.s]}</em></button>`
+        : `<button type="button" class="sc back" data-w="${where}" data-i="${i}" ${extra} aria-label="Carta virada"></button>`;
+      const slot = (where, label) => `<button type="button" class="sc slot" data-w="${where}" data-i="-1" aria-label="${label}"></button>`;
+      function render() {
+        const top = a => a[a.length - 1];
+        root.innerHTML = `<div class="sol-top">
+            <div class="pile">${stock.length ? card({ up: false }, 's', 0, `aria-label="Monte (${stock.length})"`) : slot('s', 'Monte vazio: virar o descarte')}</div>
+            <div class="pile">${waste.length ? card(top(waste), 'w', waste.length - 1) : slot('w', 'Descarte vazio')}</div>
+            <div class="pile gap"><button type="button" class="btn sol-new" data-new>Novo jogo</button></div>
+            ${found.map((f, k) => `<div class="pile">${f.length ? card(top(f), 'f' + k, f.length - 1) : slot('f' + k, 'Fundação vazia')}</div>`).join('')}
+          </div>
+          <div class="sol-tab">${tab.map((col, k) => `<div class="col">${col.length ? col.map((c, i) => card(c, 't' + k, i, `style="--k:${i};--u:${col.slice(0, i).filter(x => x.up).length}"`)).join('') : slot('t' + k, 'Coluna vazia')}</div>`).join('')}</div>
+          ${found.every(f => f.length === 13) ? `<div class="sol-win"><b>Você venceu! ★</b><span>${moves} jogadas</span><button type="button" class="btn" data-new>Jogar de novo</button></div>` : ''}`;
+        status.textContent = `${moves} jogada(s) · ${stock.length} no monte`;
+      }
+      const pileOf = wh => wh === 's' ? stock : wh === 'w' ? waste : wh[0] === 'f' ? found[+wh[1]] : tab[+wh[1]];
+      const canTab = (c, col) => { const t = col[col.length - 1]; return t ? t.up && red(t.s) !== red(c.s) && t.r === c.r + 1 : c.r === 13; };
+      const canFound = (c, f) => { const t = f[f.length - 1]; return t ? t.s === c.s && c.r === t.r + 1 : c.r === 1; };
+      function move(wh, i) {
+        const pile = pileOf(wh), c = pile[i];
+        if (i === pile.length - 1 && wh[0] !== 'f') {
+          const f = found.find(f => canFound(c, f));
+          if (f) { f.push(pile.pop()); return true; }
+        }
+        const others = tab.filter(col => col !== pile);
+        const col = [...others.filter(x => x.length), ...others.filter(x => !x.length)].find(x => canTab(c, x));
+        if (col) { col.push(...pile.splice(i)); return true; }
+        return false;
+      }
+      root.addEventListener('click', e => {
+        if (e.target.closest('[data-new]')) return deal();
+        const b = e.target.closest('.sc');
+        if (!b) return;
+        const wh = b.dataset.w, i = +b.dataset.i, pile = pileOf(wh);
+        let ok = false;
+        if (wh === 's') {
+          if (stock.length) { const c = stock.pop(); c.up = true; waste.push(c); }
+          else { stock = waste.reverse().map(c => ({ ...c, up: false })); waste = []; }
+          ok = true;
+        } else if (i >= 0 && pile[i].up && (wh[0] === 't' || i === pile.length - 1)) ok = move(wh, i);
+        else if (i >= 0 && wh[0] === 't' && i === pile.length - 1) { pile[i].up = true; ok = true; }
+        if (!ok) { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); return; }
+        tab.forEach(col => { if (col.length && !col[col.length - 1].up) col[col.length - 1].up = true; });
+        moves++;
+        render();
+      });
+      deal();
+    }
+  });
+}
+
+/* Atlas de Estilos Visuais: 751 estilos com exemplo e prompt pronto (dados em assets/atlas, gerados por
+   site-os-fonte/atlas_export.py). O JSON (~300 KB comprimido) só baixa quando a janela abre. */
+let atlasData = null;
+const ATLAS_ST = { 'Em alta': 'hot', Consolidado: 'ok', Nicho: 'niche', Saturado: 'sat' };
+function openAtlas() {
+  openWin('atlas', {
+    title: 'Atlas de Estilos Visuais', icon: 'atlas', w: 960, h: 620, status: 'Carregando…',
+    menu: ['Arquivo', 'Editar', 'Exibir', 'Favoritos', 'Ajuda'],
+    async build(body, w) {
+      body.innerHTML = '<div class="empty"><p>Carregando o atlas…</p></div>';
+      const status = $('.win-status span', w.node);
+      try {
+        atlasData = atlasData || await fetch('assets/atlas/atlas.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+      } catch (e) {
+        atlasData = null;
+        body.innerHTML = '<div class="empty"><p>Não deu pra carregar o atlas. Feche e abra de novo.</p></div>';
+        return;
+      }
+      const D = atlasData, byCat = {};
+      D.styles.forEach(st => { (byCat[st.catId] = byCat[st.catId] || []).push(st); });
+      const f = { cat: 'all', q: '', st: 'all' };
+      let list = D.styles, cur = -1;
+      const opt = (v, t, n) => `<option value="${v}">${esc(t)}${n != null ? ` (${n})` : ''}</option>`;
+      const catOpts = opt('all', 'Todos os estilos', D.styles.length) + D.groups.map(g =>
+        `<optgroup label="${esc(g.name)}">${opt('g:' + g.id, 'Tudo em ' + g.name, g.cats.reduce((n, c) => n + (byCat[c] || []).length, 0))}${g.cats.map(c => opt(c, D.cats[c], (byCat[c] || []).length)).join('')}</optgroup>`).join('');
+      body.innerHTML = `<div class="atlas">
+        <div class="toolbar"><div class="tb-row">
+          <label class="at-search">${ico('atlas')}<input type="search" placeholder="Procurar estilo, técnica, cor…" aria-label="Procurar estilo"></label>
+          <select class="at-cat" aria-label="Categoria">${catOpts}</select>
+          <select class="at-stf" aria-label="Status"><option value="all">Todo status</option>${Object.keys(ATLAS_ST).map(k => `<option>${k}</option>`).join('')}</select>
+        </div></div>
+        <div class="at-main">
+          <nav class="at-tree well" aria-label="Categorias">
+            <button type="button" data-c="all">${ico('folderLogo')}<span class="lb">Todos os estilos</span><small>${D.styles.length}</small></button>
+            ${D.groups.map(g => `<button type="button" class="g" data-c="g:${g.id}">${ico('folder')}<span class="lb">${esc(g.name)}</span></button>
+              ${g.cats.map(c => `<button type="button" class="c" data-c="${c}">${ico('image')}<span class="lb">${esc(D.cats[c])}</span><small>${(byCat[c] || []).length}</small></button>`).join('')}`).join('')}
+          </nav>
+          <div class="at-view well">
+            <div class="infobar"><i>i</i>Atlas que montei em 2026 para dirigir arte com IA: ${D.styles.length} estilos visuais, cada um com exemplo gerado e prompt pronto para o Google Flow (Nano Banana) e outros geradores.</div>
+            <div class="at-grid"></div>
+            <div class="at-detail" hidden></div>
+          </div>
+        </div></div>`;
+      const grid = $('.at-grid', body), det = $('.at-detail', body), info = $('.infobar', body), search = $('.at-search input', body);
+      const cat = $('.at-cat', body), stSel = $('.at-stf', body);
+      function apply() {
+        const g = f.cat.startsWith('g:') && D.groups.find(x => 'g:' + x.id === f.cat);
+        const q = f.q.trim().toLowerCase();
+        list = D.styles.filter(st => (f.cat === 'all' || (g ? g.cats.includes(st.catId) : st.catId === f.cat))
+          && (f.st === 'all' || st.status === f.st)
+          && (!q || [st.id, st.pt, st.en, st.syn, st.desc, st.sub, D.cats[st.catId]].join(' ').toLowerCase().includes(q)));
+        grid.innerHTML = list.length ? list.map((st, i) => `<button type="button" class="at-card" data-i="${i}">
+            <span class="at-img"><img src="assets/atlas/img/${st.id}.webp" alt="" loading="lazy" decoding="async"><b>${st.id}</b></span>
+            <span class="at-name">${esc(st.pt)}</span><small>${esc(st.en)}</small>
+            <span class="at-st ${ATLAS_ST[st.status] || ''}">${esc(st.status)}</span></button>`).join('')
+          : '<div class="empty"><p>Nenhum estilo encontrado.</p></div>';
+        $$('.at-tree button', body).forEach(b => b.classList.toggle('sel', b.dataset.c === f.cat));
+        cat.value = f.cat;
+        status.textContent = `${list.length} estilo(s)`;
+        showGrid();
+      }
+      const showGrid = () => { det.hidden = true; grid.hidden = false; info.hidden = false; };
+      const fmtText = (ratio, res) => `FINAL CANVAS (overrides any other aspect ratio, orientation or widescreen wording above): ${ratio}; recompose the whole scene natively for this frame and fill the entire canvas edge to edge — no letterbox bars, no blurred or stretched side extensions, no picture-inside-a-picture, ${res}, no watermark`;
+      // mesma montagem do atlas original: {formato} vira o enquadramento escolhido e {texto} vai pro fim do prompt
+      const prompt = (st, ratio, res, noText, texto) => {
+        const slot = /\{texto\}/.test(st.base);
+        const out = st.base.replace(/\{formato\}/g, fmtText(ratio, res)).replace(/["“]?\{texto\}["”]?/g, 'the TEXT given at the very end of this prompt');
+        return out + (noText ? ' NO TEXT VERSION: ignore every mention of headline, title, lettering, caption, logo, label, price or website above; the image must contain no letters, numbers or logos at all, and those areas are filled with the artwork and background.'
+          : slot ? ` TEXT TO WRITE ON THE IMAGE (replace with your own): "${texto.trim() || 'SEU TEXTO AQUI'}"` : '');
+      };
+      function show(i) {
+        cur = (i + list.length) % list.length;
+        const st = list[cur], slot = /\{texto\}/.test(st.base);
+        const props = [['Luz', st.luz], ['Cor', st.cor], ['Textura', st.textura], ['Composição', st.composicao], ['Câmera', st.camera], ['Tipografia', st.tipografia], ['Uso', st.uso]];
+        det.innerHTML = `<div class="at-nav"><button type="button" class="btn" data-back>◀ Voltar</button>
+            <span>${cur + 1} / ${list.length}</span>
+            <button type="button" class="btn" data-d="-1" aria-label="Estilo anterior">◀</button><button type="button" class="btn" data-d="1" aria-label="Próximo estilo">▶</button></div>
+          <div class="at-hero"><img src="assets/atlas/img/${st.id}.webp" alt="Exemplo do estilo ${esc(st.pt)}">
+            <div><span class="at-id">${st.id} · ${esc(D.cats[st.catId])}${st.sub ? ' · ' + esc(st.sub) : ''}</span>
+              <h2>${esc(st.pt)}</h2><h3>${esc(st.en)}</h3>
+              <span class="at-st ${ATLAS_ST[st.status] || ''}">${esc(st.status)}</span>
+              <p>${esc(st.desc)}</p>
+              ${st.syn ? `<p class="at-syn"><b>Também chamado de:</b> ${esc(st.syn)}</p>` : ''}</div></div>
+          <table class="at-props">${props.filter(p => p[1]).map(([k, v]) => `<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join('')}</table>
+          ${st.ref ? `<p><a href="${esc(st.ref)}" target="_blank" rel="noopener">Referência da tendência ↗</a></p>` : ''}
+          <fieldset class="at-prompt"><legend>Prompt pronto</legend>
+            <div class="at-opts">
+              <label>Proporção <select data-o="ratio">${D.ratio.map((r, k) => `<option value="${k}"${k === 5 ? ' selected' : ''}>${esc(r[0])}</option>`).join('')}</select></label>
+              <label>Qualidade <select data-o="res">${D.res.map((r, k) => `<option value="${k}"${k === 1 ? ' selected' : ''}>${esc(r[0])}</option>`).join('')}</select></label>
+              <label class="chk"><input type="checkbox" data-o="notext"> Sem texto na imagem</label>
+              ${slot ? '<label class="txt">Texto <input type="text" data-o="texto" placeholder="SEU TEXTO AQUI"></label>' : ''}
+            </div>
+            <textarea readonly rows="7" aria-label="Prompt"></textarea>
+            <div class="at-copy"><button type="button" class="btn orange" data-copy="base">Copiar prompt</button>
+              ${st.neg ? '<button type="button" class="btn" data-copy="neg">Copiar prompt negativo</button>' : ''}
+              <small>A foto de referência vai junto no gerador; o prompt preserva rosto e cabelo.</small></div>
+          </fieldset>`;
+        const ta = $('textarea', det), o = k => $(`[data-o="${k}"]`, det);
+        const upd = () => { ta.value = prompt(st, D.ratio[o('ratio').value][1], D.res[o('res').value][1], o('notext').checked, slot ? o('texto').value : ''); };
+        det.addEventListener('input', upd);
+        upd();
+        grid.hidden = true; info.hidden = true; det.hidden = false; det.scrollTop = 0;
+        $('.at-view', body).scrollTop = 0;
+      }
+      const copy = async (text, b) => {
+        try { await navigator.clipboard.writeText(text); }
+        catch (e) { const t = $('textarea', det); t.focus(); t.select(); document.execCommand('copy'); }
+        const old = b.textContent; b.textContent = 'Copiado! ✓'; setTimeout(() => { b.textContent = old; }, 1500);
+      };
+      grid.addEventListener('click', e => { const c = e.target.closest('.at-card'); if (c) show(+c.dataset.i); });
+      det.addEventListener('click', e => {
+        if (e.target.closest('[data-back]')) return showGrid();
+        const d = e.target.closest('[data-d]'); if (d) return show(cur + +d.dataset.d);
+        const c = e.target.closest('[data-copy]');
+        if (c) copy(c.dataset.copy === 'neg' ? list[cur].neg : $('textarea', det).value, c);
+      });
+      $('.at-tree', body).addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { f.cat = b.dataset.c; apply(); } });
+      cat.addEventListener('change', () => { f.cat = cat.value; apply(); });
+      stSel.addEventListener('change', () => { f.st = stSel.value; apply(); });
+      let qt = 0;
+      search.addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { f.q = search.value; apply(); }, 200); });
+      apply();
     }
   });
 }
@@ -1149,10 +1400,9 @@ DESK.forEach(id => {
       b.style.top = clamp(oy + dy, 0, desk.clientHeight - b.offsetHeight) + 'px';
     }, ev => {
       b.classList.remove('dragging');
-      if (!moved && ev.type === 'pointerup' && ev.pointerType !== 'mouse') openApp(id);
+      if (!moved && ev.type === 'pointerup') openApp(id); // um clique abre; arrastar só move
     });
   });
-  b.addEventListener('dblclick', () => openApp(id));
   b.addEventListener('keydown', e => { if (e.key === 'Enter') openApp(id); });
   iconsEl.append(b);
 });
@@ -1239,9 +1489,8 @@ smList.innerHTML = Object.keys(SM_HINT).map(id =>
   `<li><button type="button" class="sm-item" role="menuitem" data-open="${id}">${ico(APPS[id].icon, 32)}<span><b>${esc(APPS[id].label)}</b><small>${SM_HINT[id]}</small></span></button></li>`).join('')
   + `<li class="sm-sep" role="separator"></li>
   <li class="has-sub"><button type="button" class="sm-item" role="menuitem" aria-haspopup="true" aria-expanded="false" id="sm-cat">${ico('folderGray', 32)}<span><b>Categorias</b></span><span class="arrow">▶</span></button>
-    <ul class="sm-sub" role="menu">${['minas', 'links'].map(id =>
-      `<li><button type="button" class="sm-item" role="menuitem" data-open="${id}">${ico(APPS[id].icon, 20)}<span>${esc(APPS[id].label)}</span></button></li>`).join('')}${[3, 4, 5].map(n =>
-      `<li><button type="button" class="sm-item" role="menuitem" data-empty="${n}">${ico('folderGray', 20)}<span>(vazio)</span></button></li>`).join('')}</ul></li>
+    <ul class="sm-sub" role="menu">${['atlas', 'paint', 'paciencia', 'minas', 'links'].map(id =>
+      `<li><button type="button" class="sm-item" role="menuitem" data-open="${id}">${ico(APPS[id].icon, 20)}<span>${esc(APPS[id].label)}</span></button></li>`).join('')}</ul></li>
   <li class="sm-sep" role="separator"></li>
   <li><button type="button" class="sm-item" role="menuitem" id="sm-off">${ico('power', 32)}<span><b>Desligar...</b></span></button></li>`;
 
@@ -1560,7 +1809,7 @@ function openWelcome() {
         await decode(role, 'Diretor de Arte', 600);
         await decode(p1, 'Bem-vindo(a) ao Portfólio Online de Victor Nascimento Barbosa, Diretor de Arte e Designer Gráfico em Salvador, BA.', 900);
         await decode(p2, 'Mais de 5 anos em identidade visual, social media e campanhas para agências, prefeituras e marcas. Em 2026: 286 peças em 4 meses para gestão pública, sites otimizados e um jogo 3D feito com IA. Aberto a vagas e freelas — híbrido ou remoto.', 900);
-        await decode(help, `${touch ? 'Toque nos ícones pra abrir.' : 'Clique duas vezes nos ícones pra abrir e arraste as janelas pela barra de título.'} O menu Iniciar fica no canto de baixo.`, 700);
+        await decode(help, `${touch ? 'Toque nos ícones pra abrir.' : 'Clique nos ícones pra abrir e arraste as janelas pela barra de título.'} O menu Iniciar fica no canto de baixo.`, 700);
         const ROLES = ['Diretor de Arte', 'Designer Gráfico', 'Social Media', 'Branding & Identidade Visual', 'Design com IA', 'Sites & Campanhas Digitais'];
         for (let k = 1; alive() && !reduceMotion(); k++) {
           await new Promise(r => setTimeout(r, 2200));
